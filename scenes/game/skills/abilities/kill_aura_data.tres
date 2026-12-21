@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://whql5oxqo2ig"]
+
+[ext_resource type="Script" uid="uid://bwx2ymep8b4hc" path="res://resources/ability_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://xa54l1vb6xrt" path="res://assets/Buff Icons/Kill_Aura.png" id="2_agpkl"]
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="2_attr"]
+[ext_resource type="PackedScene" path="res://scenes/game/skills/abilities/kill_aura.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Attr_1"]
+script = ExtResource("2_attr")
+id = &"duration"
+label = "homing"
+suffix = "s"
+values = Array[float]([5.0, 8.0, 12.0])
+
+[resource]
+script = ExtResource("1_data")
+cooldowns = Array[float]([30.0, 40.0, 60.0])
+display_name = "Kill Aura"
+icon = ExtResource("2_agpkl")
+description = "Your shots home in on enemies for a while"
+max_level = 3
+attributes = Array[ExtResource("2_attr")]([SubResource("Attr_1")])
+scene = ExtResource("3_scene")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cdxvfvthq3kpp"]
+
+[ext_resource type="Script" uid="uid://bau5hkrvkn1su" path="res://scripts/player.gd" id="1_c0ynf"]
+[ext_resource type="Texture2D" uid="uid://40rxxtll8wjr" path="res://assets/reimu_c.png" id="1_qhwh2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we7q1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7q1"]
+size = Vector2(46, 84)
+
+[node name="Player" type="CharacterBody2D" unique_id=1391402696]
+position = Vector2(358, 259)
+script = ExtResource("1_c0ynf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=365645191]
+scale = Vector2(2, 2)
+texture = ExtResource("1_qhwh2")
+
+[node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=143883675]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_we7q1")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=812972154]
+shape = SubResource("RectangleShape2D_we7q1")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=918683384]
+wait_time = 0.1
+one_shot = true
+
+[node name="MarkerContainer" type="Node2D" parent="." unique_id=609436340]
+
+[node name="Marker2D" type="Marker2D" parent="MarkerContainer" unique_id=1667950101]
+position = Vector2(0, -46)

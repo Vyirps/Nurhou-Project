@@ -1,0 +1,5 @@
+class_name PhaseSpawner
+extends Node
+
+@export var when_moving : bool
+@export var spawner : PatternSpawner2D

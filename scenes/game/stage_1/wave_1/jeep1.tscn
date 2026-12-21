@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cgjtjig2v2v0u"]
+
+[ext_resource type="PackedScene" uid="uid://ee3tfqr5utvd" path="res://scenes/game/base/enemy_bullet.tscn" id="1_n7rsx"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_10qr6"]
+[ext_resource type="Curve2D" uid="uid://dmbxr7f7aelgd" path="res://scenes/game/base/straight_vertical_path.tres" id="3_10qr6"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_42k65"]
+[ext_resource type="Texture2D" uid="uid://dkkvadj7mf1dd" path="res://assets/stage_1/wave_1/jeep.png" id="4_6u2kd"]
+[ext_resource type="Texture2D" uid="uid://decb214c1cp18" path="res://assets/enemy_bullets/red_bullet.png" id="5_wml4u"]
+
+[sub_resource type="Resource" id="Resource_10qr6"]
+script = ExtResource("3_42k65")
+curve = ExtResource("3_10qr6")
+travel_time = 25.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve" id="Curve_ls8wc"]
+_limits = [0.0, 2000.0, 0.0, 0.05]
+_data = [Vector2(0, 853.9325), 0.0, 0.0, 0, 0, Vector2(0.0012499997, 404.4944), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BulletCurvesData2D" id="BulletCurvesData2D_5uva4"]
+movement_speed_curve = SubResource("Curve_ls8wc")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vab74"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wml4u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_igvft"]
+sprite_frames = SubResource("SpriteFrames_vab74")
+texture_size = Vector2(32, 16)
+rotate_only_textures = false
+max_life_time = 30.0
+shared_bullet_curves_data = SubResource("BulletCurvesData2D_5uva4")
+adjust_direction_based_on_rotation = true
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_n7rsx")]
+path_points = Array[ExtResource("2_10qr6")]([SubResource("Resource_10qr6")])
+health = 8
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_6u2kd")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1419419827]
+scale = Vector2(4, 3)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=1015449001]
+scale = Vector2(5, 3)
+
+[node name="BulletSpawner2D" parent="." index="3" unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_igvft")
+pattern_source = 3
+helper_ring_radius = 40.0
+shoot_interval_sec = 5.0
+shoot_initial_delay_sec = 3.0
+burst_enabled = true
+burst_interval_sec = 0.1

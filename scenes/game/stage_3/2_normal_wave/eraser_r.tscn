@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dym2es3qxssh2"]
+
+[ext_resource type="PackedScene" uid="uid://bkpujstd5bwcy" path="res://scenes/game/stage_3/2_normal_wave/eraser.tscn" id="1_jh27w"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_rl1fa"]
+[ext_resource type="Script" uid="uid://bogdy6utddw12" path="res://scripts/point_target.gd" id="3_wm1lo"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_1m6qg"]
+
+[sub_resource type="Resource" id="Resource_t6uis"]
+script = ExtResource("3_wm1lo")
+point = Vector2(568, 400)
+delay_next = 0.0
+metadata/_custom_type_script = "uid://bogdy6utddw12"
+
+[sub_resource type="Curve2D" id="Curve2D_g21d5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 200, 200, 0, 0, 0, 0, 568, 200, 0, 0, 0, 0, 568, 400, 0, 0, 0, 0, 200, 400)
+}
+point_count = 4
+
+[sub_resource type="Resource" id="Resource_r85t4"]
+script = ExtResource("4_1m6qg")
+curve = SubResource("Curve2D_g21d5")
+time_mode = 0
+loop_mode = 2
+flip_h = true
+flip_v = true
+delay_next = 0.0
+travel_time = 0.5
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_jh27w")]
+path_points = Array[ExtResource("2_rl1fa")]([SubResource("Resource_t6uis"), SubResource("Resource_r85t4")])

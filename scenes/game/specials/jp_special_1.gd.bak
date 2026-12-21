@@ -1,0 +1,8 @@
+extends SCHealthPhase
+
+func moving_action() -> void:
+	pass
+
+func staying_action() -> void:
+	
+	pass

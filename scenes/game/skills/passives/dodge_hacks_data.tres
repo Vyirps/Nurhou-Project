@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://bgtto3d8em7pp"]
+
+[ext_resource type="Script" uid="uid://kmarrvpndo3b" path="res://resources/passive_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://4r6o6lgv8bmm" path="res://assets/Buff Icons/Dodge_Hacks.jpg" id="2_17u1s"]
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="2_attr"]
+[ext_resource type="PackedScene" uid="uid://bmi6qgreq60i4" path="res://scenes/game/skills/passives/dodge_hacks.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Attr_1"]
+script = ExtResource("2_attr")
+id = &"dodge"
+label = "dodge"
+suffix = "%"
+values = Array[float]([30.0, 50.0, 70.0])
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Dodge Hacks"
+role = 1
+icon = ExtResource("2_17u1s")
+description = "A chance to dodge a hit and clear nearby bullets"
+max_level = 3
+attributes = Array[ExtResource("2_attr")]([SubResource("Attr_1")])
+scene = ExtResource("3_scene")

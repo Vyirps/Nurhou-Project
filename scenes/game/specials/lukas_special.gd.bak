@@ -1,0 +1,9 @@
+extends SCHealthPhase
+
+func activate(actor: Node2D) -> void:
+	super(actor)
+	
+
+func deactivate() -> void:
+	super()
+	

@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://bfhsgtu460l46"]
+
+[ext_resource type="PackedScene" uid="uid://cdxvfvthq3kpp" path="res://scenes/game/player.tscn" id="1_dbi0f"]
+[ext_resource type="Script" uid="uid://bw3kfqhlmgs4e" path="res://scenes/game/characters/player_itsuki.gd" id="2_wp6q1"]
+[ext_resource type="Texture2D" uid="uid://cbuoe0ev4ie2a" path="res://assets/Spell Portraits and BG/Itsuki/Full Port.png" id="3_sjbo5"]
+[ext_resource type="Texture2D" uid="uid://dgsd76ff2oxih" path="res://assets/characters/marisa/middle_gun.png" id="3_wp6q1"]
+[ext_resource type="GrazeZone2D" uid="uid://8t6jic2gwex8" path="res://resources/player_graze_zone.tres" id="5_i7m0b"]
+[ext_resource type="Texture2D" uid="uid://b0jlm5ofo54d2" path="res://assets/characters/marisa/side_gun.png" id="6_dbi0f"]
+[ext_resource type="Script" uid="uid://n2n2v8ix0iy8" path="res://scripts/player_orb.gd" id="6_f1crr"]
+[ext_resource type="Texture2D" uid="uid://baw3bwgp7hxi7" path="res://assets/characters/marisa/orb.png" id="6_sjbo5"]
+[ext_resource type="Script" uid="uid://dbtif5r1ymr01" path="res://scenes/game/gun_slot.gd" id="8_ls6kq"]
+[ext_resource type="Texture2D" uid="uid://bnardtu5ey0tl" path="res://assets/Player Sprite/Itsuki.png" id="9_dbi0f"]
+[ext_resource type="Texture2D" uid="uid://ct5l5dkplvifr" path="res://assets/characters/marisa/bomb.png" id="10_dbi0f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbi0f"]
+size = Vector2(40, 20)
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_nybob"]
+speed = 1500.0
+max_speed = 2000.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lfrn8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wp6q1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_x3pnd"]
+sprite_frames = SubResource("SpriteFrames_lfrn8")
+texture_size = Vector2(46, 28)
+rotate_only_textures = false
+max_life_time = 30.0
+z_index = -1
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_nybob")
+collision_layer = 4
+collision_mask = 4
+collision_shape = SubResource("RectangleShape2D_dbi0f")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wp6q1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_dbi0f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_we7q1"]
+length = 896.0
+width = 20.0
+charge_sec = 0.0
+grow_sec = 1.0
+active_sec = 3.0
+fade_sec = 0.15
+warning_width = 0.0
+hit_interval_sec = 0.08
+body_frames = SubResource("SpriteFrames_wp6q1")
+z_index = -1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjbo5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_dbi0f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_ngcld"]
+length = 1000.0
+width = 500.0
+active_sec = 4.0
+warning_width = 0.0
+hit_interval_sec = 1.0
+modulate = Color(1, 1, 1, 0.68235296)
+body_frames = SubResource("SpriteFrames_sjbo5")
+
+[node name="Player" unique_id=216297582 node_paths=PackedStringArray("guns", "bomb_spawner", "orbs") instance=ExtResource("1_dbi0f")]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("2_wp6q1")
+guns = [NodePath("GunSlot"), NodePath("GunSlot2"), NodePath("GunSlot3")]
+bomb_spawner = NodePath("Bomb")
+spell_card_image = ExtResource("3_sjbo5")
+spell_card_name = "Love Sign \"Master Spark\""
+move_speed = 600.0
+focus_speed = 350.0
+base_damage = 8
+bomb_damage = 300
+orbs = [NodePath("PlayerOrb"), NodePath("PlayerOrb2")]
+
+[node name="MiddleGun" type="BulletSpawner2D" parent="." index="0" unique_id=1645840912]
+spawn_data = SubResource("BulletVolleyData2D_x3pnd")
+pattern_source = 4
+helper_bullets_amount = 4
+helper_fan_spread = 0.25
+helper_fan_direction_angle = -1.571
+shoot_interval_sec = 0.085
+spin_mode = 1
+graze_zones = Array[GrazeZone2D]([ExtResource("5_i7m0b")])
+graze_target_source = 1
+graze_node_group = &"player"
+graze_target_path = NodePath("..")
+graze_preview_during_runtime = true
+position = Vector2(0, -27)
+
+[node name="PlayerOrb" type="Node2D" parent="." index="1" unique_id=2092311645 node_paths=PackedStringArray("spawner")]
+position = Vector2(-50, 0)
+script = ExtResource("6_f1crr")
+spawner = NodePath("SideGun1")
+mirrored = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerOrb" index="0" unique_id=1578676194]
+z_index = 1
+position = Vector2(0, -17)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_sjbo5")
+
+[node name="SideGun1" type="LaserSpawner2D" parent="PlayerOrb" index="1" unique_id=290412932]
+laser_data = SubResource("LaserData2D_we7q1")
+pattern_source = 1
+helper_bullets_amount = 1
+spawn_position_offset = Vector2(0, 10)
+helper_fan_spread = 0.8
+helper_fan_direction_angle = -1.571
+helper_rain_jitter = 100.0
+helper_scatter_burst_radius = 20.0
+helper_scatter_facing_jitter = 0.2
+helper_scatter_direction = Vector2(-45, -45)
+helper_scatter_arc = 1.0
+helper_circle_radius = 50.0
+helper_outline_facing = 2
+shoot_interval_sec = 5.0
+spin_mode = 1
+spin_amplitude_deg = 100.0
+laser_target_group = &"enemy"
+position = Vector2(0, -27)
+rotation = -1.5707964
+
+[node name="PlayerOrb2" type="Node2D" parent="." index="2" unique_id=356675871 node_paths=PackedStringArray("spawner")]
+position = Vector2(50, 0)
+script = ExtResource("6_f1crr")
+spawner = NodePath("SideGun2")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerOrb2" index="0" unique_id=1700342578]
+z_index = 1
+position = Vector2(0, -17)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_sjbo5")
+
+[node name="SideGun2" type="LaserSpawner2D" parent="PlayerOrb2" index="1" unique_id=349212185]
+laser_data = SubResource("LaserData2D_we7q1")
+pattern_source = 1
+helper_bullets_amount = 1
+spawn_position_offset = Vector2(0, 10)
+helper_fan_spread = 0.8
+helper_fan_direction_angle = -1.571
+helper_rain_jitter = 100.0
+helper_scatter_burst_radius = 20.0
+helper_scatter_facing_jitter = 0.2
+helper_scatter_direction = Vector2(-45, -45)
+helper_scatter_arc = 1.0
+helper_circle_radius = 50.0
+helper_outline_facing = 2
+shoot_interval_sec = 5.0
+spin_mode = 1
+spin_amplitude_deg = 100.0
+position = Vector2(0, -27)
+rotation = -1.5707964
+
+[node name="GunSlot" type="Node" parent="." index="3" unique_id=1231530792 node_paths=PackedStringArray("spawner")]
+script = ExtResource("8_ls6kq")
+spawner = NodePath("../MiddleGun")
+metadata/_custom_type_script = "uid://dbtif5r1ymr01"
+
+[node name="GunSlot2" type="Node" parent="." index="4" unique_id=1389318506 node_paths=PackedStringArray("spawner")]
+script = ExtResource("8_ls6kq")
+spawner = NodePath("../PlayerOrb/SideGun1")
+auto = true
+metadata/_custom_type_script = "uid://dbtif5r1ymr01"
+
+[node name="GunSlot3" type="Node" parent="." index="5" unique_id=482678233 node_paths=PackedStringArray("spawner")]
+script = ExtResource("8_ls6kq")
+spawner = NodePath("../PlayerOrb2/SideGun2")
+auto = true
+metadata/_custom_type_script = "uid://dbtif5r1ymr01"
+
+[node name="Sprite2D" parent="." index="7" unique_id=365645191]
+z_index = 0
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("9_dbi0f")
+
+[node name="PanelHitbox" parent="Circle" parent_id_path=PackedInt32Array(887558579) index="0" unique_id=1492133227]
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+
+[node name="PlayerHitbox" parent="Circle" parent_id_path=PackedInt32Array(887558579) index="1" unique_id=143883675]
+scale = Vector2(0.5, 0.5)
+
+[node name="Bomb" type="LaserSpawner2D" parent="." index="10" unique_id=705819484]
+laser_data = SubResource("LaserData2D_ngcld")
+pattern_source = 4
+helper_bullets_amount = 1
+helper_fan_direction_angle = -1.571
+shooting_enabled = false
+visible = false

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://b1o4bp7thpmf5"]
+
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="1_iciew"]
+[ext_resource type="Texture2D" uid="uid://bgokfcl0oedvv" path="res://assets/skills/phantom_dash.png" id="2_6544x"]
+[ext_resource type="PackedScene" uid="uid://cj0gw8er6ky4" path="res://scenes/game/skills/abilities/phantom_dash.tscn" id="3_r6qh0"]
+[ext_resource type="Script" uid="uid://bwx2ymep8b4hc" path="res://resources/ability_data.gd" id="4_mbt5h"]
+
+[sub_resource type="Resource" id="Resource_i600x"]
+script = ExtResource("1_iciew")
+id = &"invincibility"
+label = "invincibility"
+suffix = "s"
+base_value = 1.0
+metadata/_custom_type_script = "uid://pci14q7cugqo"
+
+[sub_resource type="Resource" id="Resource_urayx"]
+script = ExtResource("1_iciew")
+id = &"distance"
+label = "distance"
+suffix = "px"
+values = Array[float]([100.0])
+metadata/_custom_type_script = "uid://pci14q7cugqo"
+
+[resource]
+script = ExtResource("4_mbt5h")
+cooldowns = Array[float]([10.0, 8.0, 6.0])
+display_name = "Phantom Dash"
+role = 1
+icon = ExtResource("2_6544x")
+description = "Dash a short distance in any movement direction"
+max_level = 3
+attributes = Array[ExtResource("1_iciew")]([SubResource("Resource_i600x"), SubResource("Resource_urayx")])
+scene = ExtResource("3_r6qh0")
+metadata/_custom_type_script = "uid://bwx2ymep8b4hc"

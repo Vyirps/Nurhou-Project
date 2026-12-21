@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dc8gjb1qgbxki"]
+
+[ext_resource type="Script" uid="uid://bu604bnh4ogyp" path="res://scenes/game/skills/passives/bullet_vest.gd" id="1_skill"]
+
+[node name="BulletVest" type="Node2D" unique_id=1079955660]
+script = ExtResource("1_skill")

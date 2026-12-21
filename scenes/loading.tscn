@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://sbfkklb4gpmk"]
+
+[ext_resource type="Script" uid="uid://dmhujefu7v7iu" path="res://scenes/loading/loading.gd" id="1_yc7uc"]
+[ext_resource type="PackedScene" uid="uid://b1uwjw2w4psj1" path="res://scenes/menu.tscn" id="2_dhqfv"]
+[ext_resource type="Texture2D" uid="uid://bkft866wt7gvf" path="res://assets/loading_bg/Loadin Screen Test.png" id="3_dhqfv"]
+
+[node name="Control" type="Control" unique_id=18669806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yc7uc")
+next_scene = ExtResource("2_dhqfv")
+
+[node name="Th06Th06Logo" type="Sprite2D" parent="." unique_id=881494311]
+position = Vector2(640, 480)
+texture = ExtResource("3_dhqfv")

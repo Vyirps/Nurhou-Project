@@ -1,0 +1,135 @@
+extends Node
+
+# set these to your real file paths and extensions
+const POWER_TEXTURE: Texture2D = preload("res://assets/general/power_drop.png")
+const POINT_TEXTURE: Texture2D = preload("res://assets/general/point_drop.png")
+const FALL_SPEED := 100.0
+const HOMING_SPEED := 700.0
+const SPREAD := 24.0          # random offset around the death position
+
+var power_data: BulletVolleyData2D
+var score_data: BulletVolleyData2D
+var _targets: BulletTargets2D = null
+
+var _power_queue: Array[Transform2D] = []
+var _score_queue: Array[Transform2D] = []
+var _homing_target: Node2D = null
+var GEM := BulletPickupData2D.new()
+
+func _ready() -> void:
+	GEM.texture = preload("res://assets/general/gem.png")
+	GEM.texture_size = Vector2(22, 22)
+	GEM.value = 100
+	GEM.scatter_speed_min = 80.0 # the burst out before the magnet takes over
+	GEM.scatter_speed_max = 220.0
+	GEM.magnet_delay_sec = 0.0
+	GEM.magnet_acceleration = 2200.0
+	GEM.magnet_max_speed = 1200.0
+	GEM.collect_radius = 28.0
+	GEM.collision_layer = GLOBALS.PICKUP_LAYER
+	GEM.collision_mask = GLOBALS.PICKUP_LAYER
+	power_data = _build_data(POWER_TEXTURE, PointData.Kind.POWER)
+	score_data = _build_data(POINT_TEXTURE, PointData.Kind.SCORE)
+
+func _build_data(tex: Texture2D, kind: PointData.Kind) -> BulletVolleyData2D:
+	var frames := SpriteFrames.new()               # a new SpriteFrames has a "default" animation
+	frames.add_frame(&"default", tex)
+
+	var speed := BulletSpeedData2D.new()
+	speed.speed = FALL_SPEED                       # VERIFY property name
+
+	var rotation := BulletRotationData2D.new()
+	rotation.rotation_speed = 0
+	rotation.max_rotation_speed = 0
+	
+	var info := PointData.new()
+	info.kind = kind
+	info.value = 1 if kind == PointData.Kind.POWER else 100 
+	
+
+	var d := BulletVolleyData2D.new()
+	d.shared_bullet_rotation_data = rotation
+	d.sprite_frames = frames                       # VERIFY property name
+	d.shared_bullet_speed_data = speed                           # VERIFY property name
+	d.shared_bullets_custom_data = info
+	d.max_life_time = 100.0
+	d.collision_mask = GLOBALS.PICKUP_LAYER
+	d.texture_size = Vector2(16, 16)
+	return d
+
+# ---------- queueing ----------
+
+func queue_drop(origin: Vector2, power_range: Vector2i, score_range: Vector2i) -> void:
+	var power_count := randi_range(power_range.x, power_range.y)
+	var score_count := randi_range(score_range.x, score_range.y)
+	for i in power_count:
+		_power_queue.append(_fall_transform(origin))
+	for i in score_count:
+		_score_queue.append(_fall_transform(origin))
+
+func _clamp_count(n: int, lo: int, hi: int) -> int:
+	return 0 if n <= 0 else clampi(n, lo, hi)    # a drop of 0 stays 0, the minimum only applies to real drops
+
+func _fall_transform(origin: Vector2) -> Transform2D:
+	var pos := origin + Vector2(randf_range(-SPREAD, SPREAD), randf_range(-SPREAD, 0.0))
+	return Transform2D(PI / 2.0, pos)              # bullets face right, so PI/2 points straight down
+
+# ---------- flushing ----------
+
+func _physics_process(_delta: float) -> void:
+	if _power_queue.is_empty() and _score_queue.is_empty():
+		return
+
+	var factory: BulletFactory2D = GLOBALS.BULLET_FACTORY
+	if not is_instance_valid(factory):
+		_power_queue = []
+		_score_queue = []
+		return
+
+	if not _power_queue.is_empty():
+		power_data.transforms = _power_queue
+		factory.spawn_volley(power_data)
+		_power_queue = []
+
+	if not _score_queue.is_empty():
+		score_data.transforms = _score_queue
+		factory.spawn_volley(score_data)
+		_score_queue = []
+
+# ---------- homing ----------
+
+func set_homing(targets: BulletTargets2D) -> void:
+	_targets = targets
+	if targets:
+		var factory: BulletFactory2D = GLOBALS.BULLET_FACTORY
+	_apply_homing_to_all()
+
+func _apply_homing_to_all() -> void:
+	var factory: BulletFactory2D = GLOBALS.BULLET_FACTORY
+	if not is_instance_valid(factory):
+		return
+	for volley: BulletVolley2D in factory.get_active_volleys():
+		if volley.shared_bullets_custom_data is PointData:
+			_apply_homing(volley)
+
+func _apply_homing(volley: BulletVolley2D) -> void:
+	if _targets:                                   # the player, as a plain Node2D
+		volley.homing_smoothing = 0.0                  # try other values too, I don't know the scale
+		volley.all_bullets_set_speed(HOMING_SPEED)
+		volley.homing_follow(_targets)
+	else:
+		volley.homing_follow(BulletTargets2D.new())
+		volley.all_bullets_clear_homing_targets()
+		volley.all_bullets_set_speed(FALL_SPEED)        # you raised it to 500 for homing, so put it back
+		volley.all_bullets_set_direction(Vector2.DOWN)  # VERIFY the name and argument type         # ...but the queues stay, so clear them too (VERIFY the name)  
+
+func convert_bullets(player : BasePlayer) -> void:
+	GLOBALS.BULLET_FACTORY.convert_all_bullets_to_pickups(GEM, player, GLOBALS.PLAYER_LAYER) 
+
+func clear_all_bullets() -> void:
+	for volley in GLOBALS.BULLET_FACTORY.get_active_volleys():
+		if volley.shared_bullets_custom_data is BulletDamage:
+			volley.clear_all_bullets()
+	
+	#TODO: do for laser too and only enemy bullets		
+	GLOBALS.BULLET_FACTORY.clear_active_lasers()

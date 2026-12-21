@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cj0gw8er6ky4"]
+
+[ext_resource type="Script" uid="uid://cb20glhtnr0wr" path="res://scenes/game/skills/abilities/phantom_dash.gd" id="1_tcg5a"]
+
+[node name="PhantomDash" type="Node2D" unique_id=1246929588]
+script = ExtResource("1_tcg5a")

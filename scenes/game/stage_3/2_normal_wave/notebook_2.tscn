@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bcm23aciwx3bk"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_e168s"]
+[ext_resource type="Texture2D" uid="uid://i3l4d1aaqhqp" path="res://assets/stage_3/notebook.png" id="2_6yny8"]
+[ext_resource type="Texture2D" uid="uid://f3r2twkjyvi0" path="res://assets/enemy_bullets/knife.png" id="3_e168s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6yny8"]
+size = Vector2(55, 12)
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_j87c3"]
+speed = 250.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0krd5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_e168s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_7pedc"]
+sprite_frames = SubResource("SpriteFrames_0krd5")
+texture_size = Vector2(60, 26)
+rotate_only_textures = false
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_j87c3")
+collision_layer = 2
+collision_mask = 2
+collision_shape = SubResource("RectangleShape2D_6yny8")
+collision_shape_offset = Vector2(0, -1)
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_e168s")
+spawners = [NodePath("BulletSpawner2D")]
+fade_in = true
+health = 150
+lifetime = 10.0
+power_drop_range = Vector2i(2, 2)
+point_drop_range = Vector2i(1, 4)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+texture = ExtResource("2_6yny8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_7pedc")
+bullet_speed_scale_min = 0.8
+bullet_speed_scale_max = 0.8
+pattern_source = 10
+helper_bullets_amount = 3
+helper_flower_radius = 50.0
+helper_rain_band_width = 250.0
+helper_rain_jitter = 20.0
+helper_counter_spiral_facing = 1
+helper_circle_radius = 30.0
+helper_rectangle_size = Vector2(200, 100)
+shoot_initial_delay_sec = 0.5
+burst_enabled = true
+burst_interval_sec = 1.0
+homing_node_group = &"player"
+homing_smoothing = 0.0
+homing_duration_sec = 0.1

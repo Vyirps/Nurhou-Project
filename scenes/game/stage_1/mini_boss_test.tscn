@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://dbh42p2kiq2y8"]
+
+[ext_resource type="Script" uid="uid://bevevvsafi81i" path="res://scripts/boss.gd" id="1_vnorn"]
+[ext_resource type="AudioStream" uid="uid://cxldq8m8avev" path="res://assets/stage_1/boss_bgm.mp3" id="2_fdwim"]
+[ext_resource type="Texture2D" uid="uid://bqttavol4cti1" path="res://assets/general/boss_1.png" id="2_jwo6a"]
+[ext_resource type="Texture2D" uid="uid://dfmfqflpo7l75" path="res://assets/stage_1/boss/boss_1_neutral.png" id="3_dvvq2"]
+[ext_resource type="Script" uid="uid://dhkm5n2aar1gf" path="res://scripts/emotion_set.gd" id="3_hj1jt"]
+[ext_resource type="Script" uid="uid://d851dytmmspy" path="res://scripts/boss_phase.gd" id="3_r5wfk"]
+[ext_resource type="Script" uid="uid://dct5de371qnac" path="res://resources/character_data.gd" id="4_0f58p"]
+[ext_resource type="Script" uid="uid://3culit82k0ce" path="res://scripts/health_phase.gd" id="4_hj1jt"]
+[ext_resource type="Script" uid="uid://bpbcoy12dafc" path="res://scripts/boss_dialogue_entry.gd" id="5_eu14m"]
+[ext_resource type="Script" uid="uid://q5ywhv44gn0e" path="res://scripts/dialogue.gd" id="6_6r2qs"]
+[ext_resource type="Resource" uid="uid://dn24ud6knyfbh" path="res://scenes/game/characters/roy_data.tres" id="6_fbwam"]
+[ext_resource type="Script" uid="uid://ugtofi65kclm" path="res://scripts/rect_target.gd" id="10_2niyo"]
+[ext_resource type="Script" uid="uid://cim5yhgbtnnwh" path="res://scripts/phase_spawner.gd" id="10_21l3l"]
+[ext_resource type="Texture2D" uid="uid://c7vq4olbqe3dj" path="res://assets/enemy_bullets/red_circle.png" id="12_2niyo"]
+[ext_resource type="Script" uid="uid://1twtvvmxkmty" path="res://scripts/sc_health_phase.gd" id="13_3nmru"]
+[ext_resource type="Texture2D" uid="uid://c3c2eo2dx0eji" path="res://assets/general/stage_clear.png" id="14_qutmt"]
+
+[sub_resource type="Resource" id="Resource_eu14m"]
+script = ExtResource("3_hj1jt")
+neutral = ExtResource("3_dvvq2")
+metadata/_custom_type_script = "uid://dhkm5n2aar1gf"
+
+[sub_resource type="Resource" id="Resource_0f58p"]
+script = ExtResource("4_0f58p")
+emotions = SubResource("Resource_eu14m")
+metadata/_custom_type_script = "uid://dct5de371qnac"
+
+[sub_resource type="Resource" id="Resource_fbwam"]
+script = ExtResource("6_6r2qs")
+speaker = 1
+text = "bruh i got diffed"
+metadata/_custom_type_script = "uid://q5ywhv44gn0e"
+
+[sub_resource type="Resource" id="Resource_21l3l"]
+script = ExtResource("6_6r2qs")
+text = "haha get diffed loser"
+metadata/_custom_type_script = "uid://q5ywhv44gn0e"
+
+[sub_resource type="Resource" id="Resource_2niyo"]
+script = ExtResource("6_6r2qs")
+text = "who tf are you"
+metadata/_custom_type_script = "uid://q5ywhv44gn0e"
+
+[sub_resource type="Resource" id="Resource_dvvq2"]
+script = ExtResource("6_6r2qs")
+speaker = 1
+text = "im him"
+metadata/_custom_type_script = "uid://q5ywhv44gn0e"
+
+[sub_resource type="Resource" id="Resource_6r2qs"]
+script = ExtResource("5_eu14m")
+character = ExtResource("6_fbwam")
+boss_desc = "The Rule Breaker"
+boss_name = "Bembi"
+starting_dialogue = Array[ExtResource("6_6r2qs")]([SubResource("Resource_2niyo"), SubResource("Resource_dvvq2")])
+ending_dialogue = Array[ExtResource("6_6r2qs")]([SubResource("Resource_fbwam"), SubResource("Resource_21l3l")])
+metadata/_custom_type_script = "uid://bpbcoy12dafc"
+
+[sub_resource type="Resource" id="Resource_3nmru"]
+script = ExtResource("10_2niyo")
+min_x = 200.0
+max_x = 500.0
+min_y = 100.0
+max_y = 300.0
+delay_next = 3.0
+metadata/_custom_type_script = "uid://ugtofi65kclm"
+
+[sub_resource type="Resource" id="Resource_qutmt"]
+script = ExtResource("10_2niyo")
+min_x = 200.0
+max_x = 700.0
+min_y = 100.0
+max_y = 300.0
+metadata/_custom_type_script = "uid://ugtofi65kclm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we7q1"]
+radius = 18.553976
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_ablhn"]
+speed = 500.0
+max_speed = 1400.0
+acceleration = 300.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ngcld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_2niyo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_we7q1"]
+sprite_frames = SubResource("SpriteFrames_ngcld")
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_ablhn")
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_otbv8"]
+speed = 500.0
+max_speed = 1400.0
+acceleration = 300.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ex3vh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_2niyo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_3nmru"]
+sprite_frames = SubResource("SpriteFrames_ex3vh")
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_otbv8")
+
+[node name="MiniBoss1" type="Area2D" unique_id=1940580139 node_paths=PackedStringArray("boss_phases")]
+script = ExtResource("1_vnorn")
+boss_phases = [NodePath("BossPhase1")]
+bgm = ExtResource("2_fdwim")
+character = SubResource("Resource_0f58p")
+dialogue_entries = Array[ExtResource("5_eu14m")]([SubResource("Resource_6r2qs")])
+metadata/_custom_type_script = "uid://bevevvsafi81i"
+
+[node name="BossPhase1" type="Node" parent="." unique_id=1245646988 node_paths=PackedStringArray("health_phases")]
+script = ExtResource("3_r5wfk")
+health_phases = [NodePath("HealthPhase1"), NodePath("SCHealthPhase1")]
+metadata/_custom_type_script = "uid://d851dytmmspy"
+
+[node name="HealthPhase1" type="Node" parent="BossPhase1" unique_id=2103595350 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("4_hj1jt")
+movement = SubResource("Resource_3nmru")
+phase_spawners = [NodePath("PhaseSpawner")]
+metadata/_custom_type_script = "uid://3culit82k0ce"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase1/HealthPhase1" unique_id=1211840945 node_paths=PackedStringArray("spawner")]
+script = ExtResource("10_21l3l")
+spawner = NodePath("../../../BulletSpawner2D")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="SCHealthPhase1" type="Node" parent="BossPhase1" unique_id=994624384 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("13_3nmru")
+spell_card_image = ExtResource("3_dvvq2")
+spell_card_name = "Lol"
+spell_card_bonus = 5000
+spell_card_extra_bonus = 10000
+spell_card_bg = ExtResource("14_qutmt")
+movement = SubResource("Resource_qutmt")
+phase_spawners = [NodePath("PhaseSpawner"), NodePath("PhaseSpawner2")]
+metadata/_custom_type_script = "uid://1twtvvmxkmty"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase1/SCHealthPhase1" unique_id=594535462 node_paths=PackedStringArray("spawner")]
+script = ExtResource("10_21l3l")
+spawner = NodePath("../../../BulletSpawner2D")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="PhaseSpawner2" type="Node" parent="BossPhase1/SCHealthPhase1" unique_id=609232366 node_paths=PackedStringArray("spawner")]
+script = ExtResource("10_21l3l")
+when_moving = true
+spawner = NodePath("../../../BulletSpawner2D2")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=277146117]
+scale = Vector2(2, 2)
+texture = ExtResource("2_jwo6a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2050293903]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_we7q1")
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=451982979]
+spawn_data = SubResource("BulletVolleyData2D_we7q1")
+pattern_source = 25
+helper_circle_radius = 40.0
+shooting_enabled = false
+shoot_interval_sec = 0.1
+spin_enabled = true
+
+[node name="BulletSpawner2D2" type="BulletSpawner2D" parent="." unique_id=2023392565]
+spawn_data = SubResource("BulletVolleyData2D_3nmru")
+pattern_source = 11
+helper_bullets_amount = 4
+helper_scatter_burst_radius = 30.0
+shooting_enabled = false
+shoot_interval_sec = 0.1
+shoot_initial_delay_sec = 1.0
+homing_enabled = true
+homing_node_group = &"player"
+homing_smoothing = 0.0
+homing_retarget_interval_sec = 0.1
+homing_duration_sec = 0.2
+
+[node name="BossPhase2" type="Node" parent="." unique_id=1304100678 node_paths=PackedStringArray("health_phases")]
+script = ExtResource("3_r5wfk")
+health_phases = [NodePath("HealthPhase1"), NodePath("SCHealthPhase1")]
+metadata/_custom_type_script = "uid://d851dytmmspy"
+
+[node name="HealthPhase1" type="Node" parent="BossPhase2" unique_id=1846596873 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("4_hj1jt")
+movement = SubResource("Resource_3nmru")
+phase_spawners = [NodePath("PhaseSpawner")]
+metadata/_custom_type_script = "uid://3culit82k0ce"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase2/HealthPhase1" unique_id=543524404 node_paths=PackedStringArray("spawner")]
+script = ExtResource("10_21l3l")
+spawner = NodePath("../../../BulletSpawner2D")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="SCHealthPhase1" type="Node" parent="BossPhase2" unique_id=113733549 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("13_3nmru")
+spell_card_image = ExtResource("3_dvvq2")
+spell_card_name = "Lol"
+spell_card_bonus = 5000
+spell_card_extra_bonus = 10000
+spell_card_bg = ExtResource("14_qutmt")
+movement = SubResource("Resource_qutmt")
+phase_spawners = [NodePath("PhaseSpawner"), NodePath("PhaseSpawner2")]
+metadata/_custom_type_script = "uid://1twtvvmxkmty"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase2/SCHealthPhase1" unique_id=345295758 node_paths=PackedStringArray("spawner")]
+script = ExtResource("10_21l3l")
+spawner = NodePath("../../../BulletSpawner2D")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="PhaseSpawner2" type="Node" parent="BossPhase2/SCHealthPhase1" unique_id=654369912 node_paths=PackedStringArray("spawner")]
+script = ExtResource("10_21l3l")
+when_moving = true
+spawner = NodePath("../../../BulletSpawner2D2")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"

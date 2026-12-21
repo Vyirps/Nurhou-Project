@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cvmsyynueq72g"
+path="res://.godot/imported/[Official] Until Then Original Soundtrack - Time Is Tearing Us Apart.mp3-bfc710ab26aae35fcc98c3805240471f.mp3str"
+
+[deps]
+
+source_file="res://assets/bgm/MainMenu/[Official] Until Then Original Soundtrack - Time Is Tearing Us Apart.mp3"
+dest_files=["res://.godot/imported/[Official] Until Then Original Soundtrack - Time Is Tearing Us Apart.mp3-bfc710ab26aae35fcc98c3805240471f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

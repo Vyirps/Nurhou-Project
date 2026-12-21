@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://7bnny05v8evt"]
+
+[ext_resource type="Script" uid="uid://b2mx2wtxnna30" path="res://scenes/game/skills/abilities/weapons_for_all.gd" id="1_skill"]
+[ext_resource type="Texture2D" uid="uid://b2cse7nvd2dka" path="res://assets/player_bullets/bullet3.png" id="2_sk4ru"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sk4ru"]
+radius = 15.0
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_sk4ru"]
+speed = 700.0
+max_speed = 1000.0
+acceleration = 100.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxp71"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sk4ru")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_wxp71"]
+sprite_frames = SubResource("SpriteFrames_wxp71")
+rotate_only_textures = false
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_sk4ru")
+collision_shape = SubResource("CircleShape2D_sk4ru")
+
+[node name="WeaponsForAll" type="Node2D" unique_id=624745789 node_paths=PackedStringArray("spawner")]
+script = ExtResource("1_skill")
+spawner = NodePath("BulletSpawner2D")
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=598632961]
+spawn_data = SubResource("BulletVolleyData2D_wxp71")
+pattern_source = 4
+helper_bullets_amount = 3
+helper_fan_spread = 0.25
+helper_fan_direction_angle = -1.571
+shoot_interval_sec = 0.15
+homing_enabled = true
+homing_node_group = &"enemy"
+homing_delay_sec = 0.5

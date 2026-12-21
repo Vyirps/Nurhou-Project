@@ -1,0 +1,482 @@
+[gd_scene format=3 uid="uid://o84b3c2f70ov"]
+
+[ext_resource type="Script" uid="uid://dtecshbxbsn4d" path="res://scenes/difficulty/difficulty_list.gd" id="1_q0d2u"]
+[ext_resource type="FontFile" uid="uid://bwe0ydea0qjv" path="res://assets/general/touhou.ttf" id="1_rgbgp"]
+[ext_resource type="Texture2D" uid="uid://ch8ut6l6fje1i" path="res://assets/general/difficulty_bg.png" id="2_q0d2u"]
+[ext_resource type="Texture2D" uid="uid://bttqja8qutgry" path="res://assets/characters/reimu/Roy.png" id="4_3povj"]
+[ext_resource type="Shader" uid="uid://d3ijlfo6nk5nh" path="res://scenes/difficulty/difficulty.gdshader" id="4_oinrr"]
+[ext_resource type="Texture2D" uid="uid://cht6ve36uy2pk" path="res://assets/characters/marisa/masuda.png" id="6_3povj"]
+[ext_resource type="Script" uid="uid://b3gest8nnhxvb" path="res://scenes/difficulty/character_option.gd" id="7_chopt"]
+[ext_resource type="Resource" uid="uid://dn24ud6knyfbh" path="res://scenes/game/characters/roy_data.tres" id="8_roydt"]
+[ext_resource type="Resource" uid="uid://bdxfpvagwofrf" path="res://scenes/game/characters/itsuki_data.tres" id="9_itsdt"]
+
+[sub_resource type="Resource" id="Resource_roy"]
+script = ExtResource("7_chopt")
+portrait = ExtResource("4_3povj")
+player_data = ExtResource("8_roydt")
+
+[sub_resource type="Resource" id="Resource_itsuki"]
+script = ExtResource("7_chopt")
+portrait = ExtResource("6_3povj")
+player_data = ExtResource("9_itsdt")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ht41c"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 4
+shadow_color = Color(1, 1, 1, 0.5803922)
+shadow_size = 5
+
+[sub_resource type="GDScript" id="GDScript_ebcsn"]
+script/source = "extends Panel
+
+@export var hover_offset: Vector2 = Vector2(-12, -9)
+@export var hover_duration: float = 0.15
+
+var default_position: Vector2
+var tween: Tween
+
+func _ready() -> void:
+	default_position = position
+	animate_to(default_position + hover_offset)
+
+func hover() -> void:
+	animate_to(default_position + hover_offset)
+
+func unhover() -> void:
+	animate_to(default_position)
+
+func animate_to(target_position: Vector2) -> void:
+	if tween and tween.is_running():
+		tween.kill()
+
+	tween = create_tween()
+	tween.tween_property(
+		self,
+		\"position\",
+		target_position,
+		hover_duration
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ngcld"]
+shader = ExtResource("4_oinrr")
+shader_parameter/progress = 0.0
+shader_parameter/direction = 1.0
+
+[node name="Difficulty" type="Control" unique_id=246733672 node_paths=PackedStringArray("difficulty_panels", "state1_header", "difficulty_margin", "state2_header", "state2_second_header", "character_selector")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q0d2u")
+difficulty_panels = [NodePath("DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel"), NodePath("DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel"), NodePath("DifficultyMargin/VBoxContainer/HardWrapper/HardPanel"), NodePath("DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel")]
+state1_header = NodePath("ModeLabel")
+difficulty_margin = NodePath("DifficultyMargin")
+state1_header_target = Vector2(428, 80)
+state1_margin_target = Vector2(413, 172)
+state2_header = NodePath("ModeLabel")
+state2_header_target = Vector2(428, 80)
+state2_selected_panel_target = Vector2(50, 650)
+state2_second_header = NodePath("PlayerLabel")
+state2_second_header_target = Vector2(428, 80)
+character_selector = NodePath("CharacterSelect")
+character_selector_target = Vector2(600, 1)
+characters = Array[ExtResource("7_chopt")]([SubResource("Resource_roy"), SubResource("Resource_itsuki")])
+offscreen_padding = 100.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=7241845]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Background" type="TextureRect" parent="." unique_id=370824018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_q0d2u")
+
+[node name="ModeLabel" type="Label" parent="." unique_id=923771882]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.105000004
+anchor_right = 0.5
+anchor_bottom = 0.105000004
+offset_left = -212.0
+offset_top = -20.800003
+offset_right = 212.0
+offset_bottom = 20.200005
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.39215687)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("1_rgbgp")
+theme_override_font_sizes/font_size = 40
+text = "Select a mode, okay?"
+
+[node name="DifficultyMargin" type="MarginContainer" parent="." unique_id=221041449]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -227.0
+offset_top = -308.0
+offset_right = 227.0
+offset_bottom = 429.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DifficultyMargin" unique_id=1569598566]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="EasyWrapper" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=96304075]
+custom_minimum_size = Vector2(454, 141)
+custom_maximum_size = Vector2(416, 141)
+layout_mode = 2
+
+[node name="EasyPanel" type="Panel" parent="DifficultyMargin/VBoxContainer/EasyWrapper" unique_id=2081545439]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ht41c")
+script = SubResource("GDScript_ebcsn")
+
+[node name="MarginContainer" type="MarginContainer" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel" unique_id=900794740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer" unique_id=1923629210]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DifficultyLabel" type="Label" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer/VBoxContainer" unique_id=2014916970]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42352942, 0.8117647, 0.45490196, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.29803923)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("1_rgbgp")
+theme_override_font_sizes/font_size = 50
+text = "Easy"
+
+[node name="Control" type="Control" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer/VBoxContainer" unique_id=809169824]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescLabel" type="Label" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer/VBoxContainer" unique_id=867054845]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 20
+text = "Aimed at those who aren't very good at shooting games."
+autowrap_mode = 2
+
+[node name="Control2" type="Control" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer/VBoxContainer" unique_id=1711659082]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer/VBoxContainer" unique_id=1365592004]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="StagesLabel" type="Label" parent="DifficultyMargin/VBoxContainer/EasyWrapper/EasyPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1009943561]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "(6 stages overall)"
+
+[node name="Control" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=1768296555]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NormalWrapper" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=469765593]
+custom_minimum_size = Vector2(454, 141)
+custom_maximum_size = Vector2(416, 141)
+layout_mode = 2
+
+[node name="NormalPanel" type="Panel" parent="DifficultyMargin/VBoxContainer/NormalWrapper" unique_id=1795846564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ht41c")
+
+[node name="MarginContainer" type="MarginContainer" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel" unique_id=1538075334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer" unique_id=1510252722]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DifficultyLabel" type="Label" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer/VBoxContainer" unique_id=1221005500]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24705882, 0.4862745, 0.9019608, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.29803923)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("1_rgbgp")
+theme_override_font_sizes/font_size = 50
+text = "Normal"
+
+[node name="Control" type="Control" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer/VBoxContainer" unique_id=140787417]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescLabel" type="Label" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer/VBoxContainer" unique_id=1626451256]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 20
+text = "Generally aimed at most people."
+
+[node name="Control2" type="Control" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer/VBoxContainer" unique_id=864666520]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer/VBoxContainer" unique_id=1012075492]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="StagesLabel" type="Label" parent="DifficultyMargin/VBoxContainer/NormalWrapper/NormalPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1946601307]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "(6 stages overall)"
+
+[node name="Control2" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=1211500255]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HardWrapper" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=630687922]
+custom_minimum_size = Vector2(454, 141)
+custom_maximum_size = Vector2(416, 141)
+layout_mode = 2
+
+[node name="HardPanel" type="Panel" parent="DifficultyMargin/VBoxContainer/HardWrapper" unique_id=1661473732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ht41c")
+
+[node name="MarginContainer" type="MarginContainer" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel" unique_id=36948959]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer" unique_id=28930772]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DifficultyLabel" type="Label" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer/VBoxContainer" unique_id=1784961651]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.52156866, 0.7058824, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.29803923)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("1_rgbgp")
+theme_override_font_sizes/font_size = 50
+text = "Hard"
+
+[node name="Control" type="Control" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer/VBoxContainer" unique_id=1242342669]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescLabel" type="Label" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer/VBoxContainer" unique_id=1309871818]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 20
+text = "Difficult of an average arcade shooting game."
+autowrap_mode = 2
+
+[node name="Control2" type="Control" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer/VBoxContainer" unique_id=1085082207]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer/VBoxContainer" unique_id=810515154]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="StagesLabel" type="Label" parent="DifficultyMargin/VBoxContainer/HardWrapper/HardPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1670847584]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "(6 stages overall)"
+
+[node name="Control3" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=911702469]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LunaticWrapper" type="Control" parent="DifficultyMargin/VBoxContainer" unique_id=988157488]
+custom_minimum_size = Vector2(454, 141)
+custom_maximum_size = Vector2(416, 141)
+layout_mode = 2
+
+[node name="LunaticPanel" type="Panel" parent="DifficultyMargin/VBoxContainer/LunaticWrapper" unique_id=1241772801]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ht41c")
+
+[node name="MarginContainer" type="MarginContainer" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel" unique_id=171648443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer" unique_id=2090114162]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DifficultyLabel" type="Label" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer/VBoxContainer" unique_id=1241931884]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8666667, 0.40784314, 0.26666668, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.29803923)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 20
+theme_override_fonts/font = ExtResource("1_rgbgp")
+theme_override_font_sizes/font_size = 50
+text = "Lunatic"
+
+[node name="Control" type="Control" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer/VBoxContainer" unique_id=1776056070]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescLabel" type="Label" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer/VBoxContainer" unique_id=2061916194]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 20
+text = "A difficulty for those who are a bit strange."
+autowrap_mode = 2
+
+[node name="Control2" type="Control" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer/VBoxContainer" unique_id=1597240904]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer/VBoxContainer" unique_id=1735186284]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="StagesLabel" type="Label" parent="DifficultyMargin/VBoxContainer/LunaticWrapper/LunaticPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=843014069]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "(6 stages overall)"
+
+[node name="CharacterSelect" type="Control" parent="." unique_id=714659452]
+layout_mode = 1
+anchor_left = 0.656
+anchor_top = 0.5
+anchor_right = 0.656
+anchor_bottom = 0.5
+offset_left = -239.68005
+offset_top = -479.0
+offset_right = 271.31995
+offset_bottom = 543.0
+
+[node name="ImageSurface" type="TextureRect" parent="CharacterSelect" unique_id=489072778]
+material = SubResource("ShaderMaterial_ngcld")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 6
+
+[node name="PlayerLabel" type="Label" parent="." unique_id=1887262295]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.105000004
+anchor_right = 0.5
+anchor_bottom = 0.105000004
+offset_left = -212.0
+offset_top = -20.800003
+offset_right = 212.0
+offset_bottom = 104.2
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.39215687)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 15
+theme_override_fonts/font = ExtResource("1_rgbgp")
+theme_override_font_sizes/font_size = 60
+text = "Please select a player."
+horizontal_alignment = 1
+autowrap_mode = 2

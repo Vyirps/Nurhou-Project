@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dc2ulcwuv52b0"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_ox0w0"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_bh26b"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_3wu6e"]
+[ext_resource type="Curve2D" uid="uid://dmbxr7f7aelgd" path="res://scenes/game/base/straight_vertical_path.tres" id="3_ox0w0"]
+[ext_resource type="Texture2D" uid="uid://cwwjr5rvqqiop" path="res://assets/enemy_bullets/yellow_small_circle.png" id="5_mrrqo"]
+[ext_resource type="Texture2D" uid="uid://cbnovj8sf2fvm" path="res://assets/stage_6/2.png" id="5_ox0w0"]
+[ext_resource type="Texture2D" uid="uid://btm7nl3felwhi" path="res://assets/enemy_bullets/Laser/Laser-11.png" id="6_bh26b"]
+[ext_resource type="LaserSoundData2D" uid="uid://cx4mxoehrj2g3" path="res://assets/sounds/1_laser_sound_data.tres" id="7_3wu6e"]
+
+[sub_resource type="Resource" id="Resource_ox0w0"]
+script = ExtResource("3_3wu6e")
+curve = ExtResource("3_ox0w0")
+loop_count = 5
+delay_next = 0.0
+travel_time = 30.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_56wc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bh26b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_xynt5"]
+type = 1
+length = 200.0
+charge_sec = 2.0
+active_sec = 3.0
+keep_tracking_when_active = false
+follow_spawner = false
+body_frames = SubResource("SpriteFrames_56wc4")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ox0w0"]
+radius = 5.0
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_bh26b"]
+speed = 300.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3wu6e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_mrrqo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_56wc4"]
+sprite_frames = SubResource("SpriteFrames_3wu6e")
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_bh26b")
+collision_shape = SubResource("CircleShape2D_ox0w0")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_ox0w0")
+path_points = Array[ExtResource("2_bh26b")]([SubResource("Resource_ox0w0")])
+spawners = [NodePath("BulletSpawner2D"), NodePath("Laser")]
+health = 250
+power_drop_range = Vector2i(3, 4)
+point_drop_range = Vector2i(4, 5)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_ox0w0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="Laser" type="LaserSpawner2D" parent="." unique_id=1816821669]
+laser_data = SubResource("LaserData2D_xynt5")
+pattern_source = 14
+helper_bullets_amount = 5
+helper_rain_jitter = 0.0
+helper_scatter_burst_radius = 40.0
+helper_cross_arm_length = 50.0
+shoot_interval_sec = 3.0
+shoot_initial_delay_sec = 3.0
+burst_enabled = true
+burst_interval_sec = 0.2
+spin_enabled = true
+spin_speed_deg_per_sec = -180.0
+laser_target_group = &"player"
+sound_enabled = true
+sound_effects = [ExtResource("7_3wu6e")]
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_56wc4")
+pattern_source = 13
+helper_fan_spread = 1.5
+helper_spiral_start_radius = 30.0
+helper_spiral_angle_step = 0.7
+helper_line_direction = Vector2(0, 90)
+helper_line_spacing = 50.0
+helper_flower_radius = 50.0
+helper_rain_band_width = 400.0
+helper_star_polygon_radius = 50.0
+helper_star_outer_radius = 100.0
+helper_star_inner_radius = 35.0
+helper_wave_width = 300.0
+helper_wave_amplitude = 24.0
+helper_circle_radius = 30.0
+helper_rectangle_size = Vector2(200, 100)
+helper_outline_corner_facing = 1
+shoot_interval_sec = 3.0
+shoot_initial_delay_sec = 0.5
+burst_count = 2
+spin_enabled = true
+spin_speed_deg_per_sec = 45.0
+homing_node_group = &"player"
+homing_duration_sec = 1.2
+position = Vector2(2, 9)

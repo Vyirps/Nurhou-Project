@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://5v78d6cjxwwy"]
+
+[ext_resource type="PackedScene" uid="uid://chpubaank26od" path="res://scenes/game/stage_3/3_hard_wave/laptop.tscn" id="1_j817n"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_eck2j"]
+[ext_resource type="Curve2D" uid="uid://brw361r3boxpt" path="res://scenes/game/base/straight_horizontal_path.tres" id="3_ysjoc"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_4d6y5"]
+
+[sub_resource type="Resource" id="Resource_pncxq"]
+script = ExtResource("4_4d6y5")
+curve = ExtResource("3_ysjoc")
+time_mode = 0
+reverse = true
+delay_next = 0.0
+travel_time = 20.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_j817n")]
+path_points = Array[ExtResource("2_eck2j")]([SubResource("Resource_pncxq")])
+power_drop_range = Vector2i(1, 2)
+point_drop_range = Vector2i(2, 3)
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+flip_h = true

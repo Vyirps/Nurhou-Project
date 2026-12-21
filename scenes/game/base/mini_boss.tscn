@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dc7jamel05qyu"]
+
+[ext_resource type="Script" uid="uid://bevevvsafi81i" path="res://scripts/boss.gd" id="1_ov2rl"]
+[ext_resource type="Script" uid="uid://d851dytmmspy" path="res://scripts/boss_phase.gd" id="2_al3sv"]
+[ext_resource type="Texture2D" uid="uid://bqttavol4cti1" path="res://assets/general/boss_1.png" id="2_u8fum"]
+[ext_resource type="Script" uid="uid://3culit82k0ce" path="res://scripts/health_phase.gd" id="3_u8fum"]
+[ext_resource type="Script" uid="uid://cim5yhgbtnnwh" path="res://scripts/phase_spawner.gd" id="4_825wo"]
+[ext_resource type="Script" uid="uid://1twtvvmxkmty" path="res://scripts/sc_health_phase.gd" id="5_alod1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we7q1"]
+
+[node name="MiniBoss" type="Area2D" unique_id=205959028 node_paths=PackedStringArray("boss_phases")]
+script = ExtResource("1_ov2rl")
+boss_phases = [NodePath("BossPhase1")]
+retreat = true
+aura_size = 0.0
+metadata/_custom_type_script = "uid://bevevvsafi81i"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=854387189]
+texture = ExtResource("2_u8fum")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108845722]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_we7q1")
+
+[node name="BossPhase1" type="Node" parent="." unique_id=1985398590 node_paths=PackedStringArray("health_phases")]
+script = ExtResource("2_al3sv")
+health_phases = [NodePath("HealthPhase"), NodePath("SCHealthPhase")]
+metadata/_custom_type_script = "uid://d851dytmmspy"
+
+[node name="HealthPhase" type="Node" parent="BossPhase1" unique_id=1712411018 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("3_u8fum")
+phase_spawners = [NodePath("PhaseSpawner")]
+metadata/_custom_type_script = "uid://3culit82k0ce"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase1/HealthPhase" unique_id=1603771393 node_paths=PackedStringArray("spawner")]
+script = ExtResource("4_825wo")
+spawner = NodePath("")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="SCHealthPhase" type="Node" parent="BossPhase1" unique_id=1634672771 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("5_alod1")
+spell_card_bonus = 5000
+spell_card_extra_bonus = 10000
+phase_spawners = [NodePath("PhaseSpawner")]
+metadata/_custom_type_script = "uid://1twtvvmxkmty"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase1/SCHealthPhase" unique_id=1964003799 node_paths=PackedStringArray("spawner")]
+script = ExtResource("4_825wo")
+spawner = NodePath("")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/game/skills/abilities/ghostly_precision.gd" id="1_skill"]
+
+[node name="GhostlyPrecision" type="Node2D"]
+script = ExtResource("1_skill")

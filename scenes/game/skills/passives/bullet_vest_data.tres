@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://duwr3cc7a0r6t"]
+
+[ext_resource type="Script" uid="uid://kmarrvpndo3b" path="res://resources/passive_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="2_attr"]
+[ext_resource type="Texture2D" uid="uid://dotakvrhecthv" path="res://assets/Buff Icons/bulletvest.jpeg" id="2_eidbs"]
+[ext_resource type="PackedScene" uid="uid://dc8gjb1qgbxki" path="res://scenes/game/skills/passives/bullet_vest.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Attr_1"]
+script = ExtResource("2_attr")
+id = &"hits"
+label = "hits"
+suffix = "x"
+values = Array[float]([1.0, 2.0])
+
+[sub_resource type="Resource" id="Attr_2"]
+script = ExtResource("2_attr")
+id = &"movement_reduction"
+label = "movement reduction"
+suffix = "%"
+values = Array[float]([15.0, 15.0])
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Bullet Vest"
+role = 2
+icon = ExtResource("2_eidbs")
+description = "Absorbs a few hits per life. Big bullets tear through it. You move slower"
+max_level = 2
+attributes = Array[ExtResource("2_attr")]([SubResource("Attr_1"), SubResource("Attr_2")])
+scene = ExtResource("3_scene")

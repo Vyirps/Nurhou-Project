@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cp1c1vwsahosj"]
+
+[ext_resource type="Texture2D" uid="uid://i3bgamfru5vy" path="res://assets/general/game_bg.png" id="1_fd8p2"]
+
+[node name="Background" type="Control" unique_id=918007963]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameBg" type="Sprite2D" parent="." unique_id=1848432593]
+position = Vector2(640, 480)
+texture = ExtResource("1_fd8p2")

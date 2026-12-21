@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://dn24ud6knyfbh"]
+
+[ext_resource type="Script" uid="uid://dhkm5n2aar1gf" path="res://scripts/emotion_set.gd" id="1_h4p2p"]
+[ext_resource type="Script" uid="uid://kq8f1sob38li" path="res://resources/player_data.gd" id="1_lbdcg"]
+[ext_resource type="Texture2D" uid="uid://g7l4rgwthh55" path="res://assets/Character Expressions/Roy/Angry.png" id="1_vr6v2"]
+[ext_resource type="Texture2D" uid="uid://gqk8pvxtddjr" path="res://assets/Character Expressions/Roy/Happy.png" id="2_ige4y"]
+[ext_resource type="PackedScene" uid="uid://b8pwsbk54idc6" path="res://scenes/game/characters/player_roy.tscn" id="2_shxv1"]
+[ext_resource type="Texture2D" uid="uid://cnd3puyf53k1r" path="res://assets/Character Expressions/Roy/Neutral.png" id="3_w3sn1"]
+[ext_resource type="Texture2D" uid="uid://byg74a5pgcaul" path="res://assets/Character Expressions/Roy/Sad.png" id="4_17lqb"]
+[ext_resource type="Texture2D" uid="uid://bepdap4nw0hl0" path="res://assets/Character Expressions/Roy/Shocked.png" id="6_vc6he"]
+
+[sub_resource type="Resource" id="Resource_h4p2p"]
+script = ExtResource("1_h4p2p")
+neutral = ExtResource("3_w3sn1")
+happy = ExtResource("2_ige4y")
+angry = ExtResource("1_vr6v2")
+sad = ExtResource("4_17lqb")
+surprised = ExtResource("6_vc6he")
+metadata/_custom_type_script = "uid://dhkm5n2aar1gf"
+
+[resource]
+script = ExtResource("1_lbdcg")
+player_name = "Roy"
+scene = ExtResource("2_shxv1")
+emotions = SubResource("Resource_h4p2p")
+metadata/_custom_type_script = "uid://kq8f1sob38li"

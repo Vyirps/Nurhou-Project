@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://52dk8klc7dr0"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_p4hjr"]
+[ext_resource type="Texture2D" uid="uid://d083yhtiu2q46" path="res://assets/enemy_bullets/Ellipse/Ellipse-9.png" id="3_xuieh"]
+[ext_resource type="Texture2D" uid="uid://bbaijjo8eymcv" path="res://assets/stage_4/error_screen.png" id="5_p4hjr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4hjr"]
+
+[sub_resource type="Curve" id="Curve_b78dl"]
+_limits = [0.0, 250.0, 0.0, 0.1]
+_data = [Vector2(0.028985508, 0), 0.0, 0.0, 0, 0, Vector2(0.044444446, 250), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BulletCurvesData2D" id="BulletCurvesData2D_p4hjr"]
+movement_speed_curve = SubResource("Curve_b78dl")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vr1y7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xuieh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_pc7xg"]
+sprite_frames = SubResource("SpriteFrames_vr1y7")
+texture_size = Vector2(24, 8)
+rotate_only_textures = false
+max_life_time = 30.0
+shared_bullet_curves_data = SubResource("BulletCurvesData2D_p4hjr")
+collision_shape = SubResource("CircleShape2D_p4hjr")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_p4hjr")
+spawners = [NodePath("BulletSpawner2D")]
+fade_in = true
+health = 150
+lifetime = 15.0
+spin_sprite = true
+spin_speed = -180.0
+power_drop_range = Vector2i(2, 2)
+point_drop_range = Vector2i(2, 3)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+texture = ExtResource("5_p4hjr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_pc7xg")
+pattern_source = 15
+helper_bullets_amount = 20
+helper_spiral_start_radius = 30.0
+helper_spiral_angle_step = 0.7
+helper_line_direction = Vector2(0, 90)
+helper_line_spacing = 50.0
+helper_flower_radius = 50.0
+helper_star_outer_radius = 115.0
+helper_star_inner_radius = 45.0
+helper_wave_width = 300.0
+helper_wave_amplitude = 24.0
+helper_diamond_diagonal_x = 100.0
+helper_diamond_diagonal_y = 200.0
+helper_circle_radius = 30.0
+helper_rectangle_size = Vector2(200, 100)
+helper_outline_corner_facing = 2
+shoot_interval_sec = 3.0
+spin_enabled = true
+spin_speed_deg_per_sec = -20.0
+homing_node_group = &"player"
+homing_duration_sec = 1.2

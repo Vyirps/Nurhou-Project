@@ -1,0 +1,29 @@
+class_name AbilitySkill
+extends Skill
+
+var cooldown_left := 0.0
+
+func _ready() -> void:
+	set_process(false)
+
+func cooldown_total() -> float:
+	return (data as AbilityData).get_cooldown(level)
+
+func is_ready() -> bool:
+	return cooldown_left <= 0.0
+
+func try_activate() -> bool:
+	if not is_ready():
+		return false
+	cooldown_left = cooldown_total()
+	set_process(true)
+	activate()
+	return true
+
+func activate() -> void:     # override this
+	pass
+
+func _process(delta: float) -> void:
+	cooldown_left = maxf(cooldown_left - delta, 0.0)
+	if cooldown_left <= 0.0:
+		set_process(false)

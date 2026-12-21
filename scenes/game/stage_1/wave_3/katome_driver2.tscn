@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dkgsew7la487"]
+
+[ext_resource type="PackedScene" uid="uid://bii3disyop0ta" path="res://scenes/game/stage_1/wave_3/katome_driver1.tscn" id="1_f0aia"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_jwlrv"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_cdxac"]
+
+[sub_resource type="Curve2D" id="Curve2D_8e7g2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 120.2679, 12.515268, -94.50101, -147.74101, 94.50101, 147.74101, 289, 61, -126.44501, -150.40302, 126.44501, 150.40302, 541, 131, -137.093, -154.39601, 137.093, 154.39601, 782, 204, -129.47, -134.31, 129.47, 134.31, 1041, 266, -135.70644, -117.79245, 135.70644, 117.79245, 1308, 318, 0, 0, 0, 0, 1451, 424)
+}
+point_count = 7
+
+[sub_resource type="Resource" id="Resource_1tigp"]
+script = ExtResource("3_cdxac")
+curve = SubResource("Curve2D_8e7g2")
+flip_h = true
+travel_time = 10.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve2D" id="Curve2D_jwlrv"]
+_data = {
+"points": PackedVector2Array(-94.50101, -147.74101, 0, 0, 120.2679, 12.515268, -94.50101, -147.74101, 94.50101, 147.74101, 289, 61, -126.44501, -150.40302, 126.44501, 150.40302, 541, 131, -137.093, -154.39601, 137.093, 154.39601, 782, 204, -129.47, -134.31, 129.47, 134.31, 1041, 266, -135.70644, -117.79245, 135.70644, 117.79245, 1308, 318, 0, 0, 0, 0, 1451, 424)
+}
+point_count = 7
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_f0aia")]
+path_points = Array[ExtResource("2_jwlrv")]([SubResource("Resource_1tigp")])
+
+[node name="Path2D" parent="." index="4" unique_id=857191045]
+curve = SubResource("Curve2D_jwlrv")

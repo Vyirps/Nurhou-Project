@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dgvr1crrxvxyl"]
+
+[ext_resource type="PackedScene" uid="uid://ee3tfqr5utvd" path="res://scenes/game/base/enemy_bullet.tscn" id="1_yjf70"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_5gry4"]
+[ext_resource type="Curve2D" uid="uid://dmbxr7f7aelgd" path="res://scenes/game/base/straight_vertical_path.tres" id="3_3auax"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_2umx4"]
+[ext_resource type="Texture2D" uid="uid://ctk4h5cpug1r0" path="res://assets/stage_1/wave_1/motor.png" id="5_27sch"]
+[ext_resource type="Texture2D" uid="uid://7cqihkbmwnlb" path="res://assets/enemy_bullets/Mini Knife/Mini Knife-6.png" id="6_yjf70"]
+
+[sub_resource type="Resource" id="Resource_3322e"]
+script = ExtResource("4_2umx4")
+curve = ExtResource("3_3auax")
+travel_time = 10.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_gobwd"]
+speed = 400.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mge0u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yjf70")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_okquq"]
+sprite_frames = SubResource("SpriteFrames_mge0u")
+texture_size = Vector2(24, 12)
+rotate_only_textures = false
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_gobwd")
+adjust_direction_based_on_rotation = true
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_yjf70")]
+path_points = Array[ExtResource("2_5gry4")]([SubResource("Resource_3322e")])
+health = 10
+power_drop_range = Vector2i(0, 2)
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_27sch")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1419419827]
+scale = Vector2(3, 3)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=1015449001]
+rect = Rect2(-16, -21, 31.5, 43)
+
+[node name="BulletSpawner2D" parent="." index="3" unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_okquq")
+pattern_source = 4
+helper_bullets_amount = 5
+helper_fan_spread = 2.5
+helper_fan_direction_angle = 1.571
+shoot_interval_sec = 5.0
+shoot_initial_delay_sec = 1.5
+burst_enabled = true
+burst_count = 2

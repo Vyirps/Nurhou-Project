@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cqa7vdwk41xjy"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_gobwd"]
+[ext_resource type="Texture2D" uid="uid://35d1e0x3ykow" path="res://assets/stage_1/wave_1/enemy_1.png" id="2_1e14f"]
+[ext_resource type="Texture2D" uid="uid://c7vq4olbqe3dj" path="res://assets/enemy_bullets/red_circle.png" id="3_oaqt4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gobwd"]
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_1e14f"]
+speed = 500.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oaqt4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_oaqt4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_we7q1"]
+sprite_frames = SubResource("SpriteFrames_oaqt4")
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_1e14f")
+collision_shape = SubResource("CircleShape2D_gobwd")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_gobwd")
+spawners = [NodePath("BulletSpawner2D")]
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+scale = Vector2(2, 2)
+texture = ExtResource("2_1e14f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_we7q1")

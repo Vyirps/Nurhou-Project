@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b6wibjissadbk"]
+
+[ext_resource type="PackedScene" uid="uid://bmpundmsiiyga" path="res://scenes/game/stage_1/wave_1/taxi1.tscn" id="1_afgye"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_gmml5"]
+[ext_resource type="Curve2D" uid="uid://brw361r3boxpt" path="res://scenes/game/base/straight_horizontal_path.tres" id="3_gmqst"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_nrdux"]
+
+[sub_resource type="Resource" id="Resource_vsfp2"]
+script = ExtResource("4_nrdux")
+curve = ExtResource("3_gmqst")
+reverse = true
+travel_time = 10.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_afgye")]
+path_points = Array[ExtResource("2_gmml5")]([SubResource("Resource_vsfp2")])
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+flip_h = true

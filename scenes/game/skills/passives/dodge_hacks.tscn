@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmi6qgreq60i4"]
+
+[ext_resource type="Script" uid="uid://cikkv534x3bol" path="res://scenes/game/skills/passives/dodge_hacks.gd" id="1_skill"]
+[ext_resource type="AudioStream" uid="uid://cg8r2gr5jdx55" path="res://assets/sfx/graze.wav" id="2_sfx"]
+
+[node name="DodgeHacks" type="Node2D" unique_id=689164109]
+script = ExtResource("1_skill")
+dodge_sfx = ExtResource("2_sfx")

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bmnld3t8yu0hc"]
+
+[ext_resource type="Script" uid="uid://bn0uiv46ti6ob" path="res://scenes/game/game.gd" id="1_sul5r"]
+[ext_resource type="Texture2D" uid="uid://i3bgamfru5vy" path="res://assets/game_bg.png" id="2_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://cdxvfvthq3kpp" path="res://scenes/game/player.tscn" id="2_7h61r"]
+[ext_resource type="Script" uid="uid://goedd23npu7r" path="res://scripts/playfield.gd" id="3_kelw5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7q1"]
+size = Vector2(100, 894.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngcld"]
+size = Vector2(38, 949)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ablhn"]
+size = Vector2(773, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fo7x4"]
+size = Vector2(768, 31)
+
+[sub_resource type="Curve2D" id="Curve2D_kelw5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 52, 734, 0, 0, 0, 0, 132, 632, 0, 0, 0, 0, 192, 791, 0, 0, 0, 0, 310, 630)
+}
+point_count = 4
+
+[node name="Game" type="Node2D" unique_id=2037090017]
+script = ExtResource("1_sul5r")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1150278160]
+offset_right = 1280.0
+offset_bottom = 960.0
+texture = ExtResource("2_0sr1o")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1020822193]
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 808.0
+offset_bottom = 928.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1750883868]
+handle_input_locally = false
+size = Vector2i(768, 896)
+render_target_update_mode = 4
+
+[node name="Playfield" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=102275430]
+script = ExtResource("3_kelw5")
+
+[node name="BulletFactory2D" type="BulletFactory2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1043645796]
+
+[node name="Player" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1391402696 instance=ExtResource("2_7h61r")]
+position = Vector2(374, 822)
+
+[node name="Boundaries" type="StaticBody2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=662678899]
+position = Vector2(220, 90)
+
+[node name="Right" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=362163897]
+position = Vector2(599, 357.75)
+shape = SubResource("RectangleShape2D_we7q1")
+
+[node name="Left" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=1454461086]
+position = Vector2(-240, 362.5)
+shape = SubResource("RectangleShape2D_ngcld")
+
+[node name="Top" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=2129905906]
+position = Vector2(165.5, -113.5)
+shape = SubResource("RectangleShape2D_ablhn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=1614273093]
+position = Vector2(164, 821.5)
+shape = SubResource("RectangleShape2D_fo7x4")
+
+[node name="Paths" type="Node" parent="SubViewportContainer/SubViewport/Playfield" unique_id=453460030]
+
+[node name="Path2D" type="Path2D" parent="SubViewportContainer/SubViewport/Playfield/Paths" unique_id=1184805237]
+curve = SubResource("Curve2D_kelw5")

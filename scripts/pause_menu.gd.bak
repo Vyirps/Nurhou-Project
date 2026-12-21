@@ -1,0 +1,63 @@
+class_name PauseMenu
+extends Control
+
+const REASON := &"pause_menu"
+const SELECTED := Color("f87c7c")
+const UNSELECTED := Color("e8e8e87f")
+
+@onready var resume_label: Label = $VBoxContainer/ResumeLabel
+@onready var quit_label: Label = $VBoxContainer/QuitGameLabel
+
+var can_pause := true            # set to false during moments that shouldn't be pausable
+var _labels: Array[Label] = []
+var _index := 0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS     # keeps running while the tree is paused
+	_labels = [resume_label, quit_label]
+	hide()
+
+func _exit_tree() -> void:
+	PauseManager.release(REASON)                # never leave the game stuck paused
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"pause"):
+		get_viewport().set_input_as_handled()
+		if visible:
+			_close()
+		elif can_pause and not PauseManager.is_requested(DeathScreen.REASON) \
+				and not PauseManager.is_requested(SkillSelection.REASON):   # no pausing over these screens
+			_open()
+		return
+
+	if not visible:
+		return
+
+	if event.is_action_pressed(&"menu_nav_up"):
+		get_viewport().set_input_as_handled()
+		_select(_index - 1)
+	elif event.is_action_pressed(&"menu_nav_down"):
+		get_viewport().set_input_as_handled()
+		_select(_index + 1)
+	elif event.is_action_pressed(&"menu_select"):
+		get_viewport().set_input_as_handled()
+		_activate()
+
+func _open() -> void:
+	_select(0)
+	show()
+	PauseManager.request(REASON)
+
+func _close() -> void:
+	hide()
+	PauseManager.release(REASON)
+
+func _select(i: int) -> void:
+	_index = posmod(i, _labels.size())
+	for n in _labels.size():
+		_labels[n].add_theme_color_override(&"font_color", SELECTED if n == _index else UNSELECTED)
+
+func _activate() -> void:
+	match _index:
+		0: _close()                  # Resume
+		1: pass                      # Quit Game, left alone for now

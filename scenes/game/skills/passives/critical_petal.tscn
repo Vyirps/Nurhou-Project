@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3s8yavtw1dhk"]
+
+[ext_resource type="Script" uid="uid://d3ftspl3vdfvg" path="res://scenes/game/skills/passives/critical_petal.gd" id="1_skill"]
+
+[node name="CriticalPetal" type="Node2D" unique_id=1746898130]
+script = ExtResource("1_skill")

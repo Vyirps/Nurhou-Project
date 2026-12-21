@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BulletDamage" format=3 uid="uid://g5bbq54eqlrr"]
+
+[ext_resource type="Script" uid="uid://bghywckbsu1i" path="res://resources/bullet_damage.gd" id="1_dwlda"]
+
+[resource]
+script = ExtResource("1_dwlda")
+amount = 1
+metadata/_custom_type_script = "uid://bghywckbsu1i"

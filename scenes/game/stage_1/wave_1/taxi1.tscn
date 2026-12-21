@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bmpundmsiiyga"]
+
+[ext_resource type="PackedScene" uid="uid://cqa7vdwk41xjy" path="res://scenes/game/base/enemy_circle.tscn" id="1_jo211"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_bbxk7"]
+[ext_resource type="Curve2D" uid="uid://brw361r3boxpt" path="res://scenes/game/base/straight_horizontal_path.tres" id="3_obkcn"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_juvcq"]
+[ext_resource type="Texture2D" uid="uid://d163f38gq8d08" path="res://assets/stage_1/wave_1/taxi.png" id="5_vx4ur"]
+[ext_resource type="Texture2D" uid="uid://b0cxdkygoeqix" path="res://assets/enemy_bullets/Circles/4.png" id="6_jo211"]
+
+[sub_resource type="Resource" id="Resource_gobwd"]
+script = ExtResource("4_juvcq")
+curve = ExtResource("3_obkcn")
+travel_time = 10.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smmyq"]
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_jo211"]
+speed = 300.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ngcld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jo211")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_ur0tm"]
+sprite_frames = SubResource("SpriteFrames_ngcld")
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_jo211")
+collision_shape = SubResource("CapsuleShape2D_smmyq")
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_jo211")]
+path_points = Array[ExtResource("2_bbxk7")]([SubResource("Resource_gobwd")])
+health = 15
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+texture = ExtResource("5_vx4ur")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1419419827]
+scale = Vector2(6, 2)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=1015449001]
+rect = Rect2(-22.5, -10, 46.5, 20)
+
+[node name="BulletSpawner2D" parent="." index="3" unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_ur0tm")
+bullet_speed_scale_max = 1.5
+pattern_source = 6
+helper_bullets_amount = 3
+helper_ring_arc = 4.0
+helper_line_direction = Vector2(1, 90)
+helper_line_spacing = 1.0
+reload_jitter_sec = 0.2
+bullet_position_jitter_max = 11.9

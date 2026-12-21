@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://btrtuusa6fb7b"]
+
+[ext_resource type="PackedScene" uid="uid://dc7jamel05qyu" path="res://scenes/game/base/mini_boss.tscn" id="1_tryye"]
+[ext_resource type="Texture2D" uid="uid://bey7tvfwg8uex" path="res://assets/stage_4/mini_boss.png" id="2_6mvha"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_s3jlt"]
+[ext_resource type="Script" uid="uid://cim5yhgbtnnwh" path="res://scripts/phase_spawner.gd" id="4_ucffq"]
+[ext_resource type="Script" uid="uid://ugtofi65kclm" path="res://scripts/rect_target.gd" id="5_bspvp"]
+[ext_resource type="Texture2D" uid="uid://b0cxdkygoeqix" path="res://assets/enemy_bullets/Circles/4.png" id="6_14jdp"]
+[ext_resource type="Texture2D" uid="uid://xsbyg3nkrljs" path="res://assets/enemy_bullets/Laser/Laser-5.png" id="7_0rg2c"]
+[ext_resource type="LaserSoundData2D" uid="uid://cx4mxoehrj2g3" path="res://assets/sounds/1_laser_sound_data.tres" id="8_0oywr"]
+[ext_resource type="Texture2D" uid="uid://dx7jekoktvslb" path="res://assets/enemy_bullets/Circles/5.png" id="9_0rg2c"]
+[ext_resource type="BulletSoundData2D" uid="uid://bimkaq1ujiaat" path="res://assets/sounds/1_bullet_sound_data.tres" id="10_j1inq"]
+
+[sub_resource type="Curve2D" id="Curve2D_0t510"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 150, 200, 0, 0, 0, 0, 618, 200)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_6mvha"]
+script = ExtResource("3_s3jlt")
+curve = SubResource("Curve2D_0t510")
+time_mode = 0
+point_delay = 2.0
+in_path = true
+in_path_time = 2.0
+delay_next = 5.0
+travel_time = 4.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Resource" id="Resource_ucffq"]
+script = ExtResource("5_bspvp")
+min_x = 50.0
+max_x = 300.0
+min_y = 100.0
+max_y = 200.0
+delay_next = 0.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://ugtofi65kclm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bspvp"]
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_14jdp"]
+speed = 150.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0oywr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_14jdp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_0rg2c"]
+sprite_frames = SubResource("SpriteFrames_0oywr")
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_14jdp")
+collision_shape = SubResource("CircleShape2D_bspvp")
+
+[sub_resource type="Gradient" id="Gradient_14jdp"]
+colors = PackedColorArray(0, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rg2c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0rg2c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_j1inq"]
+type = 1
+length = 50.0
+speed = 400.0
+active_sec = 3.0
+keep_tracking_when_active = false
+body_frames = SubResource("SpriteFrames_0rg2c")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cejbr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_0rg2c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_0oywr"]
+sprite_frames = SubResource("SpriteFrames_cejbr")
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_14jdp")
+collision_shape = SubResource("CircleShape2D_bspvp")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1inq"]
+
+[sub_resource type="LaserData2D" id="LaserData2D_6mvha"]
+type = 1
+length = 50.0
+speed = 400.0
+active_sec = 3.0
+keep_tracking_when_active = false
+body_frames = SubResource("SpriteFrames_j1inq")
+
+[node name="MiniBoss" unique_id=205959028 instance=ExtResource("1_tryye")]
+retreat = false
+aura_size = 100.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=854387189]
+scale = Vector2(1, 1.2)
+texture = ExtResource("2_6mvha")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2108845722]
+scale = Vector2(3, 3)
+
+[node name="HealthPhase" parent="BossPhase1" parent_id_path=PackedInt32Array(1985398590) index="0" unique_id=1712411018 node_paths=PackedStringArray("phase_spawners")]
+health = 2500.0
+movement = SubResource("Resource_6mvha")
+phase_spawners = [NodePath("PhaseSpawner"), NodePath("PhaseSpawner2")]
+
+[node name="PhaseSpawner" parent="BossPhase1/HealthPhase" index="0" unique_id=1603771393 node_paths=PackedStringArray("spawner")]
+spawner = NodePath("../../../HP1S_Star")
+
+[node name="PhaseSpawner2" type="Node" parent="BossPhase1/HealthPhase" index="1" unique_id=516065414 node_paths=PackedStringArray("spawner")]
+script = ExtResource("4_ucffq")
+when_moving = 1
+spawner = NodePath("../../../HP1M_Flower")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="SCHealthPhase" parent="BossPhase1" parent_id_path=PackedInt32Array(1985398590) index="1" unique_id=1634672771 node_paths=PackedStringArray("phase_spawners")]
+spell_card_name = "ERROR CODE: MEMORY_FAILURE"
+spell_card_bonus = 10000
+spell_card_extra_bonus = 15000
+health = 2500.0
+movement = SubResource("Resource_ucffq")
+phase_spawners = [NodePath("PhaseSpawner"), NodePath("PhaseSpawner2")]
+
+[node name="PhaseSpawner" parent="BossPhase1/SCHealthPhase" index="0" unique_id=1964003799 node_paths=PackedStringArray("spawner")]
+when_moving = 2
+spawner = NodePath("../../../Static/SHP1B_Flower")
+
+[node name="PhaseSpawner2" type="Node" parent="BossPhase1/SCHealthPhase" index="1" unique_id=1069277949 node_paths=PackedStringArray("spawner")]
+script = ExtResource("4_ucffq")
+when_moving = 2
+spawner = NodePath("../../../SHP1B_Star")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="Static" type="Node" parent="." index="3" unique_id=2097844047]
+
+[node name="SHP1B_Flower" type="BulletSpawner2D" parent="Static" index="0" unique_id=1726421814]
+spawn_data = SubResource("BulletVolleyData2D_0rg2c")
+pattern_source = 20
+helper_bullets_amount = 8
+helper_line_anchor = 0
+helper_flower_radius = 50.0
+helper_cross_arm_length = 100.0
+helper_rose_petals = 2
+helper_rose_radius = 70.0
+helper_corridor_width = 768.0
+helper_corridor_gap_width = 54.0
+shoot_interval_sec = 0.2
+burst_count = 10
+burst_interval_sec = 0.2
+spin_enabled = true
+spin_speed_deg_per_sec = 45.0
+bullet_color_gradient = SubResource("Gradient_14jdp")
+homing_node_group = &"player"
+homing_delay_sec = 1.0
+homing_duration_sec = 1.5
+position = Vector2(568, 150)
+
+[node name="HP1S_Star" type="LaserSpawner2D" parent="." index="4" unique_id=247618904]
+laser_data = SubResource("LaserData2D_j1inq")
+pattern_source = 15
+helper_rain_jitter = 0.0
+helper_scatter_burst_radius = 40.0
+helper_star_outer_radius = 115.0
+helper_star_inner_radius = 45.0
+helper_outline_corner_facing = 1
+shoot_interval_sec = 0.2
+spin_enabled = true
+spin_speed_deg_per_sec = 45.0
+laser_target_group = &"player"
+sound_enabled = true
+sound_effects = [ExtResource("8_0oywr")]
+visible = false
+
+[node name="HP1M_Flower" type="BulletSpawner2D" parent="." index="5" unique_id=1177954557]
+spawn_data = SubResource("BulletVolleyData2D_0oywr")
+pattern_source = 8
+helper_bullets_amount = 6
+helper_line_anchor = 0
+helper_flower_radius = 50.0
+helper_cross_arm_length = 100.0
+helper_corridor_width = 768.0
+helper_corridor_gap_width = 54.0
+shoot_interval_sec = 2.0
+burst_enabled = true
+burst_interval_sec = 0.1
+spin_mode = 1
+bullet_color_gradient = SubResource("Gradient_14jdp")
+homing_enabled = true
+homing_node_group = &"player"
+homing_delay_sec = 1.0
+homing_duration_sec = 0.5
+sound_enabled = true
+sound_effects = [ExtResource("10_j1inq")]
+visible = false
+
+[node name="SHP1B_Star" type="LaserSpawner2D" parent="." index="6" unique_id=1289994794]
+laser_data = SubResource("LaserData2D_6mvha")
+pattern_source = 11
+helper_bullets_amount = 4
+helper_rain_jitter = 0.0
+helper_scatter_burst_radius = 40.0
+helper_star_outer_radius = 115.0
+helper_star_inner_radius = 45.0
+helper_outline_corner_facing = 1
+shooting_enabled = false
+shoot_interval_sec = 0.2
+shoot_initial_delay_sec = 5.0
+burst_count = 5
+burst_interval_sec = 0.2
+spin_speed_deg_per_sec = 45.0
+laser_target_group = &"player"
+sound_enabled = true
+sound_effects = [ExtResource("8_0oywr")]

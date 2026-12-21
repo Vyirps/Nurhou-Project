@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://7sajovgp1lvq"]
+
+[ext_resource type="Script" uid="uid://bwx2ymep8b4hc" path="res://resources/ability_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="2_attr"]
+[ext_resource type="Texture2D" uid="uid://bjma7rb5m7dtg" path="res://assets/Buff Icons/ghostly_precision.png" id="2_ikham"]
+[ext_resource type="PackedScene" path="res://scenes/game/skills/abilities/ghostly_precision.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Attr_1"]
+script = ExtResource("2_attr")
+id = &"hitbox_size"
+label = "hitbox size"
+suffix = "%"
+values = Array[float]([-20.0, -30.0, -50.0])
+
+[sub_resource type="Resource" id="Attr_2"]
+script = ExtResource("2_attr")
+id = &"duration"
+label = "duration"
+suffix = "s"
+values = Array[float]([10.0, 8.0, 6.0])
+
+[resource]
+script = ExtResource("1_data")
+cooldowns = Array[float]([25.0, 25.0, 25.0])
+display_name = "Ghostly Precision"
+role = 1
+icon = ExtResource("2_ikham")
+description = "Shrink your hitbox for a while"
+max_level = 3
+attributes = Array[ExtResource("2_attr")]([SubResource("Attr_1"), SubResource("Attr_2")])
+scene = ExtResource("3_scene")

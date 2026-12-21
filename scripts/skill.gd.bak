@@ -1,0 +1,36 @@
+class_name Skill
+extends Node2D
+
+signal changed
+
+var data: SkillData
+var player: BasePlayer
+var level := 1
+
+func learn(p_data: SkillData, p_player: BasePlayer) -> void:
+	data = p_data
+	player = p_player
+	_on_learned()
+	changed.emit()
+
+func level_up() -> void:
+	if is_maxed():
+		return
+	level += 1
+	_on_level_changed()
+	changed.emit()
+
+func remove() -> void:
+	_on_removed()
+	queue_free()
+
+func is_maxed() -> bool:
+	return level >= data.max_level
+
+func get_value(attr_id: StringName) -> float:
+	return data.get_value(attr_id, level)
+
+# Override these in each skill
+func _on_learned() -> void: pass
+func _on_level_changed() -> void: pass
+func _on_removed() -> void: pass

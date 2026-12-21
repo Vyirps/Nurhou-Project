@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://buctubaaef4hq"]
+
+[ext_resource type="FontFile" uid="uid://bwe0ydea0qjv" path="res://assets/general/touhou.ttf" id="1_jdujq"]
+[ext_resource type="Texture2D" uid="uid://b3l5cfok5u7lw" path="res://assets/loading_bg/BG OpenClose.png" id="2_0grtu"]
+[ext_resource type="Script" uid="uid://c420wbob27gvt" path="res://scenes/game/ending.gd" id="2_ending"]
+[ext_resource type="AudioStream" uid="uid://ddiyb4dij1xsi" path="res://assets/bgm/Ending/FINAL FANTASY XIII ～誓い～.mp3" id="2_vvmr2"]
+[ext_resource type="Texture2D" uid="uid://tpujn77os38f" path="res://assets/loading_bg/End Screen.png" id="3_nrawy"]
+[ext_resource type="PackedScene" uid="uid://cdgtk5axmuf0r" path="res://scenes/game/score_scene.tscn" id="3_score"]
+
+[node name="Ending" type="Control" unique_id=1513624880]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ending")
+lines = Array[String](["Roy: The haze is gone.", "Itsuki: Thank goodness. Living here was alrady bad enough", "Roy: Guess I'll go back to a normal school life, oh well sucks to sucks", " Itsuki: True.. we met weirdos along the way", "Roy: Yep.. our weirdos..", "Itsuki: Till next time..", "The haze has been cleared."])
+ending_bgm = ExtResource("2_vvmr2")
+
+[node name="Background" type="TextureRect" parent="." unique_id=600445564]
+modulate = Color(0.9882353, 0.9098039, 0.8666667, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0grtu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=446198477]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -400.0
+offset_right = 384.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndingImage" type="TextureRect" parent="VBoxContainer" unique_id=632891467]
+custom_minimum_size = Vector2(768, 768)
+layout_mode = 2
+texture = ExtResource("3_nrawy")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Dialogue" type="Label" parent="VBoxContainer" unique_id=624032185]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8509804, 0.85882354, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_jdujq")
+theme_override_font_sizes/font_size = 27
+text = "The haze is gone."
+
+[node name="ScoreBackdrop" type="ColorRect" parent="." unique_id=1730281946]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="ScoreScene" parent="ScoreBackdrop" unique_id=982731564 instance=ExtResource("3_score")]
+layout_mode = 1
+offset_left = 256.0
+offset_right = -256.0
+offset_bottom = 0.0

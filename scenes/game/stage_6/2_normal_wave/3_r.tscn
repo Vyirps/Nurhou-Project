@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bowcot0sa5nwa"]
+
+[ext_resource type="PackedScene" uid="uid://bjfpxbu1du6jn" path="res://scenes/game/stage_6/2_normal_wave/3.tscn" id="1_2dcsq"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_hy4on"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_1at8j"]
+
+[sub_resource type="Curve2D" id="Curve2D_gy7h7"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 900, 500)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_f1dx7"]
+script = ExtResource("3_1at8j")
+curve = SubResource("Curve2D_gy7h7")
+flip_h = true
+loop_count = 1
+delay_next = 0.0
+travel_time = 10.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_2dcsq")]
+path_points = Array[ExtResource("2_hy4on")]([SubResource("Resource_f1dx7")])

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cwkuleie4mp0k"]
+
+[ext_resource type="PackedScene" uid="uid://beuq5ik1klacg" path="res://scenes/game/enemy.tscn" id="1_ex3vh"]
+[ext_resource type="Texture2D" uid="uid://c7vq4olbqe3dj" path="res://assets/enemy_bullets/red_circle.png" id="2_07jbn"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_urayx"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_xcnr7"]
+
+[sub_resource type="Curve2D" id="Curve2D_urayx"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -202, 103, 0, 0, 0, 0, 225, 103)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_xcnr7"]
+script = ExtResource("4_xcnr7")
+curve = SubResource("Curve2D_urayx")
+travel_time = 3.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve2D" id="Curve2D_4fk8m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -11, 135.29073, 0, 0, 0, 0, -11, 2099.233)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_oor2x"]
+script = ExtResource("4_xcnr7")
+curve = SubResource("Curve2D_4fk8m")
+travel_time = 10.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_otbv8"]
+speed = 300.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ex3vh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_07jbn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_ex3vh"]
+sprite_frames = SubResource("SpriteFrames_ex3vh")
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_otbv8")
+
+[node name="Area2D" unique_id=693552932 node_paths=PackedStringArray("spawners") instance=ExtResource("1_ex3vh")]
+position = Vector2(-84, 52)
+collision_mask = 4
+path_points = Array[ExtResource("2_urayx")]([SubResource("Resource_xcnr7"), SubResource("Resource_oor2x")])
+spawners = [NodePath("BulletSpawner2D")]
+health = 10
+power_drop_range = Vector2i(1, 2)
+point_drop_range = Vector2i(0, 2)
+
+[node name="BulletSpawner2D" parent="." index="3" unique_id=384444598]
+spawn_data = SubResource("BulletVolleyData2D_ex3vh")
+pattern_source = 11
+helper_bullets_amount = 4
+helper_scatter_burst_radius = 30.0
+shoot_interval_sec = 3.0
+shoot_initial_delay_sec = 1.0
+homing_enabled = true
+homing_node_group = &"player"
+homing_smoothing = 0.0
+homing_retarget_interval_sec = 0.1
+homing_duration_sec = 0.2
+
+[node name="1" type="Path2D" parent="." index="4" unique_id=678724782]
+curve = SubResource("Curve2D_urayx")
+
+[node name="2" type="Path2D" parent="." index="5" unique_id=2055533057]
+position = Vector2(0, 77.86363)
+scale = Vector2(1, 0.4592803)
+curve = SubResource("Curve2D_4fk8m")

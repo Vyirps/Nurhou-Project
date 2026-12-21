@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bxm71cwc7f1v3"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_psjaf"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_xe8w7"]
+[ext_resource type="Script" uid="uid://cr51gd53cjuq2" path="res://scripts/follow_target.gd" id="3_m7kgv"]
+[ext_resource type="Texture2D" uid="uid://cpk5i3hgt7lo8" path="res://assets/stage_5/cat.png" id="4_aewns"]
+[ext_resource type="Texture2D" uid="uid://bvaqlia2yxg72" path="res://assets/enemy_bullets/Laser/Laser-1.png" id="5_m7kgv"]
+[ext_resource type="LaserSoundData2D" uid="uid://cx4mxoehrj2g3" path="res://assets/sounds/1_laser_sound_data.tres" id="6_aewns"]
+
+[sub_resource type="Resource" id="Resource_wcp7q"]
+script = ExtResource("3_m7kgv")
+speed = 350.0
+delay_next = 0.0
+travel_time = 20.0
+metadata/_custom_type_script = "uid://cr51gd53cjuq2"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6pqsi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_m7kgv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_8skib"]
+type = 1
+length = 100.0
+speed = 400.0
+active_sec = 3.0
+keep_tracking_when_active = false
+follow_spawner = false
+body_frames = SubResource("SpriteFrames_6pqsi")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_psjaf")
+path_points = Array[ExtResource("2_xe8w7")]([SubResource("Resource_wcp7q")])
+spawners = [NodePath("SHP2M_Laser")]
+fade_in = true
+health = 120
+lifetime = 8.0
+power_drop_range = Vector2i(2, 3)
+point_drop_range = Vector2i(3, 4)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+texture = ExtResource("4_aewns")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="SHP2M_Laser" type="LaserSpawner2D" parent="." unique_id=968633792]
+laser_data = SubResource("LaserData2D_8skib")
+pattern_source = 16
+helper_bullets_amount = 8
+helper_rain_jitter = 0.0
+helper_scatter_burst_radius = 40.0
+helper_heart_size = 80.0
+helper_heart_face_outward = false
+shoot_interval_sec = 1.2
+burst_enabled = true
+burst_count = 2
+burst_interval_sec = 0.3
+spin_mode = 1
+laser_target_group = &"player"
+sound_enabled = true
+sound_effects = [ExtResource("6_aewns")]

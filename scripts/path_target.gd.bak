@@ -1,0 +1,74 @@
+class_name PathTarget
+extends MoveTarget
+
+signal point_reached(enemy: Node2D, index: int)
+signal moving(enemy: Node2D)
+
+enum TimeMode { PER_SEGMENT, TOTAL }
+
+@export var curve: Curve2D
+@export var time_mode := TimeMode.TOTAL
+@export var point_delay := 0.0
+@export var reverse := false
+## When true, the node first travels to the path's starting point (curve
+## coordinates are treated as global positions), then follows the path.
+## When false, the path is followed relative to where the node already is.
+@export var in_path := false
+## Seconds taken to reach the path's starting point when in_path is true.
+@export var in_path_time := 1.0
+## Mirror the path's shape left/right around its starting point.
+@export var flip_h := false
+## Mirror the path's shape up/down around its starting point.
+@export var flip_v := false
+
+func append_move(tween: Tween, enemy: Node2D) -> void:
+	var count := curve.point_count
+	if count < 2:
+		return
+	var length := curve.get_baked_length()
+
+	var offsets: Array[float] = []
+	for i in count:
+		var o: float
+		if i == 0:
+			o = 0.0
+		elif i == count - 1:
+			o = length
+		else:
+			o = maxf(curve.get_closest_offset(curve.get_point_position(i)), offsets[i - 1])
+		offsets.append(o)
+
+	var order: Array[int] = []
+	for i in count:
+		order.append(count - 1 - i if reverse else i)
+
+	var shape_start := curve.sample_baked(offsets[order[0]])
+	var flip := Vector2(-1.0 if flip_h else 1.0, -1.0 if flip_v else 1.0)
+	var state := {"origin": Vector2.ZERO}
+	var first := order[0]
+
+	if in_path:
+		tween.tween_property(enemy, "global_position", shape_start, in_path_time)
+
+	tween.tween_callback(func() -> void:
+		state.origin = shape_start if in_path else enemy.global_position
+		point_reached.emit(enemy, first))
+	if point_delay > 0.0:
+		tween.tween_interval(point_delay)
+
+	for k in range(1, count):
+		var from := offsets[order[k - 1]]
+		var to := offsets[order[k]]
+		var duration := travel_time
+		if time_mode == TimeMode.TOTAL:
+			duration = travel_time * absf(to - from) / maxf(length, 0.001)
+		var idx := order[k]
+
+		tween.tween_callback(func() -> void: moving.emit(enemy))
+		tween.tween_method(func(d: float) -> void:
+			enemy.global_position = state.origin + (curve.sample_baked(d) - shape_start) * flip,
+			from, to, duration).set_trans(Tween.TRANS_LINEAR)
+		tween.tween_callback(func() -> void: point_reached.emit(enemy, idx))
+
+		if point_delay > 0.0 and k < count - 1:
+			tween.tween_interval(point_delay)

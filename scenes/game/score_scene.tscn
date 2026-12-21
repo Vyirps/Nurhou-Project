@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://cdgtk5axmuf0r"]
+
+[ext_resource type="FontFile" uid="uid://bwe0ydea0qjv" path="res://assets/general/touhou.ttf" id="1_cy22a"]
+[ext_resource type="Script" uid="uid://m6f1njahsyqa" path="res://scripts/score_scene.gd" id="1_n0ad7"]
+
+[sub_resource type="FontVariation" id="FontVariation_cy22a"]
+base_font = ExtResource("1_cy22a")
+
+[node name="ScoreScene" type="MarginContainer" unique_id=1956388648]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -512.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 90
+theme_override_constants/margin_bottom = 50
+script = ExtResource("1_n0ad7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1929497151]
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="GameOverLabel" type="Label" parent="VBoxContainer" unique_id=895537463]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 40
+text = "Game Over!"
+
+[node name="DifficultyLabel" type="Label" parent="VBoxContainer" unique_id=1759628720]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8509804, 0.85882354, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 34
+text = "Lunatic"
+
+[node name="ScoreSection" type="VBoxContainer" parent="VBoxContainer" unique_id=948159609]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer/ScoreSection" unique_id=783348479]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8509804, 0.85882354, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 27
+text = "Score"
+
+[node name="ScoreValue" type="RichTextLabel" parent="VBoxContainer/ScoreSection" unique_id=660723948]
+propagate_maximum_size = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.8509804, 0.85882354, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/normal_font = ExtResource("1_cy22a")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "000000069 [font_size=20]n/a[/font_size]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=866934062]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="LeaderboardLabel" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=136971308]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 23
+text = "REIMU LEADERBOARD (Lunatic):"
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/VBoxContainer" unique_id=345401219]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 11
+columns = 4
+
+[node name="RankLabel" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=1363562285]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "RANK"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=538597390]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "SCORE"
+horizontal_alignment = 1
+
+[node name="DateLabel" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=2112960664]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "DATE"
+horizontal_alignment = 1
+
+[node name="StageLabel" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=1581951484]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "STAGE"
+horizontal_alignment = 1
+
+[node name="GameOverLabel6" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=1893430231]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "1st"
+horizontal_alignment = 1
+
+[node name="GameOverLabel7" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=2031119933]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "0000040"
+horizontal_alignment = 1
+
+[node name="GameOverLabel8" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=1832101251]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "01/01/2026"
+horizontal_alignment = 1
+
+[node name="GameOverLabel9" type="Label" parent="VBoxContainer/VBoxContainer/GridContainer" unique_id=632076460]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0.2509804, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_cy22a")
+theme_override_font_sizes/font_size = 18
+text = "STAGE 6"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1319209409]
+layout_mode = 2
+columns = 2
+
+[node name="PlayAgainLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1049528327]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.972549, 0.4862745, 0.4862745, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_cy22a")
+theme_override_font_sizes/font_size = 24
+text = "Play Again"
+horizontal_alignment = 1
+
+[node name="MainMenuLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=27753961]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.9098039, 0.9098039, 0.9098039, 0.49803922)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_cy22a")
+theme_override_font_sizes/font_size = 24
+text = "Main Menu	"
+horizontal_alignment = 1

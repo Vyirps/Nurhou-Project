@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://0dsv45s6lvar"]
+
+[ext_resource type="PackedScene" uid="uid://cqa7vdwk41xjy" path="res://scenes/game/base/enemy_circle.tscn" id="1_2syd6"]
+[ext_resource type="Texture2D" uid="uid://cwwjr5rvqqiop" path="res://assets/enemy_bullets/yellow_small_circle.png" id="2_3no1q"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_ijwoy"]
+[ext_resource type="Texture2D" uid="uid://cimr2rdcpfwfk" path="res://assets/stage_1/wave_2/siomai.png" id="2_ttrsk"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_3wxm6"]
+
+[sub_resource type="Curve2D" id="Curve2D_56d5v"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 570, 0, 0, 0, 0, 0, 570, 200)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_3no1q"]
+script = ExtResource("4_3wxm6")
+curve = SubResource("Curve2D_56d5v")
+delay_next = 5.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve2D" id="Curve2D_ijwoy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, -7, 0, -7, 0, 0, 0, 0, 2000, -10)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_7j3r6"]
+script = ExtResource("4_3wxm6")
+curve = SubResource("Curve2D_ijwoy")
+reverse = true
+travel_time = 8.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yy23q"]
+radius = 4.5
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_gobwd"]
+speed = 125.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ttrsk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3no1q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_56d5v"]
+sprite_frames = SubResource("SpriteFrames_ttrsk")
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_gobwd")
+collision_shape = SubResource("CircleShape2D_yy23q")
+
+[sub_resource type="BulletSplitStage2D" id="BulletSplitStage2D_twah4"]
+split_after_sec = 0.5
+count = 2
+direction_mode = 2
+angle_jitter_degrees = 2.0
+speed_multiplier_min = 1.2
+
+[sub_resource type="BulletSplitData2D" id="BulletSplitData2D_vbi6r"]
+stages = Array[BulletSplitStage2D]([SubResource("BulletSplitStage2D_twah4")])
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_2syd6")]
+path_points = Array[ExtResource("2_ijwoy")]([SubResource("Resource_3no1q"), SubResource("Resource_7j3r6")])
+health = 30
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ttrsk")
+
+[node name="BulletSpawner2D" parent="." index="3" unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_56d5v")
+pattern_source = 11
+helper_scatter_burst_radius = 40.0
+helper_scatter_direction = Vector2(1, 1.671)
+shoot_interval_sec = 3.0
+shoot_initial_delay_sec = 2.0
+burst_enabled = true
+burst_count = 2
+split_enabled = true
+split_data = SubResource("BulletSplitData2D_vbi6r")

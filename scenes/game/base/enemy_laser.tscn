@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cofdxo1dwyywv"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_gke85"]
+[ext_resource type="Texture2D" uid="uid://35d1e0x3ykow" path="res://assets/stage_1/wave_1/enemy_1.png" id="2_3axj8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="LaserData2D" id="LaserData2D_we7q1"]
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_gke85")
+spawners = [NodePath("LaserSpawner2D")]
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+scale = Vector2(2, 2)
+texture = ExtResource("2_3axj8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="LaserSpawner2D" type="LaserSpawner2D" parent="." unique_id=1763336507]
+laser_data = SubResource("LaserData2D_we7q1")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cm0c1dwlxl8b2"]
+
+[ext_resource type="PackedScene" uid="uid://dohhp5nff11xj" path="res://scenes/game/stage_4/2_normal_wave/gpu.tscn" id="1_fr4lh"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_ryvrd"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_ef0l3"]
+[ext_resource type="Texture2D" uid="uid://bv058mm61680y" path="res://assets/enemy_bullets/Laser/Laser-9.png" id="4_ef0l3"]
+
+[sub_resource type="Curve2D" id="Curve2D_ryvrd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 570, 0, 0, 0, 0, 0, 570, 200)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_hmi0j"]
+script = ExtResource("3_ef0l3")
+curve = SubResource("Curve2D_ryvrd")
+time_mode = 0
+delay_next = 0.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve2D" id="Curve2D_md7dt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 0)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_lxjfk"]
+script = ExtResource("3_ef0l3")
+curve = SubResource("Curve2D_md7dt")
+loop_mode = 1
+delay_next = 0.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ryvrd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ef0l3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_5mdtd"]
+type = 1
+length = 300.0
+active_sec = 2.0
+keep_tracking_when_active = false
+body_frames = SubResource("SpriteFrames_ryvrd")
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_fr4lh")]
+path_points = Array[ExtResource("2_ryvrd")]([SubResource("Resource_hmi0j"), SubResource("Resource_lxjfk")])
+
+[node name="SHP2M_Laser" parent="." index="3" unique_id=1888540128]
+laser_data = SubResource("LaserData2D_5mdtd")
+helper_outline_corner_facing = 0

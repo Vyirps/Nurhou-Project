@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://vkbq6jwr6diy"]
+
+[ext_resource type="PackedScene" uid="uid://by5at6dpnikpc" path="res://scenes/game/stage_2/1_easy_wave/pita_bread.tscn" id="1_dlb7s"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_kbhe3"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_jnr7d"]
+
+[sub_resource type="Curve2D" id="Curve2D_585bx"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -10, 0, 0, 0, 0, 200, -10)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_hli7o"]
+script = ExtResource("3_jnr7d")
+curve = SubResource("Curve2D_585bx")
+reverse = true
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_dlb7s")]
+path_points = Array[ExtResource("2_kbhe3")]([SubResource("Resource_hli7o")])

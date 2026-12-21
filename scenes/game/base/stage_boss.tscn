@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b11fiiipoiodm"]
+
+[ext_resource type="Script" uid="uid://bevevvsafi81i" path="res://scripts/boss.gd" id="1_0su4y"]
+[ext_resource type="Texture2D" uid="uid://bqttavol4cti1" path="res://assets/general/boss_1.png" id="2_6iwif"]
+[ext_resource type="Script" uid="uid://dct5de371qnac" path="res://resources/character_data.gd" id="2_d1eeh"]
+[ext_resource type="Script" uid="uid://d851dytmmspy" path="res://scripts/boss_phase.gd" id="3_2bvhg"]
+[ext_resource type="Script" uid="uid://bpbcoy12dafc" path="res://scripts/boss_dialogue_entry.gd" id="3_71nac"]
+[ext_resource type="Script" uid="uid://3culit82k0ce" path="res://scripts/health_phase.gd" id="4_dg7hi"]
+[ext_resource type="Resource" uid="uid://dn24ud6knyfbh" path="res://scenes/game/characters/roy_data.tres" id="4_q47wh"]
+[ext_resource type="Script" uid="uid://cim5yhgbtnnwh" path="res://scripts/phase_spawner.gd" id="5_d1eeh"]
+[ext_resource type="Script" uid="uid://q5ywhv44gn0e" path="res://scripts/dialogue.gd" id="5_dqwko"]
+[ext_resource type="Script" uid="uid://1twtvvmxkmty" path="res://scripts/sc_health_phase.gd" id="6_71nac"]
+[ext_resource type="Resource" uid="uid://bdxfpvagwofrf" path="res://scenes/game/characters/itsuki_data.tres" id="6_q47wh"]
+
+[sub_resource type="Resource" id="Resource_q47wh"]
+script = ExtResource("2_d1eeh")
+metadata/_custom_type_script = "uid://dct5de371qnac"
+
+[sub_resource type="Resource" id="Resource_dqwko"]
+script = ExtResource("3_71nac")
+character = ExtResource("4_q47wh")
+metadata/_custom_type_script = "uid://bpbcoy12dafc"
+
+[sub_resource type="Resource" id="Resource_wfi5x"]
+script = ExtResource("3_71nac")
+character = ExtResource("6_q47wh")
+metadata/_custom_type_script = "uid://bpbcoy12dafc"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we7q1"]
+
+[node name="StageBoss" type="Area2D" unique_id=205959028 node_paths=PackedStringArray("boss_phases")]
+position = Vector2(316, 269)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_0su4y")
+boss_phases = [NodePath("BossPhase1")]
+character = SubResource("Resource_q47wh")
+dialogue_entries = Array[ExtResource("3_71nac")]([SubResource("Resource_dqwko"), SubResource("Resource_wfi5x")])
+aura_size = 0.0
+metadata/_custom_type_script = "uid://bevevvsafi81i"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=854387189]
+scale = Vector2(2, 2)
+texture = ExtResource("2_6iwif")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108845722]
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_we7q1")
+
+[node name="BossPhase1" type="Node" parent="." unique_id=1985398590 node_paths=PackedStringArray("health_phases")]
+script = ExtResource("3_2bvhg")
+health_phases = [NodePath("HealthPhase"), NodePath("SCHealthPhase")]
+metadata/_custom_type_script = "uid://d851dytmmspy"
+
+[node name="HealthPhase" type="Node" parent="BossPhase1" unique_id=1712411018 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("4_dg7hi")
+phase_spawners = [NodePath("PhaseSpawner")]
+metadata/_custom_type_script = "uid://3culit82k0ce"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase1/HealthPhase" unique_id=1603771393]
+script = ExtResource("5_d1eeh")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="SCHealthPhase" type="Node" parent="BossPhase1" unique_id=1634672771 node_paths=PackedStringArray("phase_spawners")]
+script = ExtResource("6_71nac")
+spell_card_bonus = 5000
+spell_card_extra_bonus = 10000
+phase_spawners = [NodePath("PhaseSpawner")]
+metadata/_custom_type_script = "uid://1twtvvmxkmty"
+
+[node name="PhaseSpawner" type="Node" parent="BossPhase1/SCHealthPhase" unique_id=1964003799]
+script = ExtResource("5_d1eeh")
+metadata/_custom_type_script = "uid://cim5yhgbtnnwh"
+
+[node name="Static" type="Node" parent="." unique_id=325425363]

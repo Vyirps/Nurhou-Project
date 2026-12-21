@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cdxvfvthq3kpp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngcld"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we7q1"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we7q1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7q1"]
+size = Vector2(46, 84)
+
+[node name="Player" type="CharacterBody2D" unique_id=216297582]
+position = Vector2(358, 259)
+
+[node name="Panel" type="Panel" parent="." unique_id=99168584]
+visible = false
+clip_children = 2
+offset_left = -67.0
+offset_top = -95.0
+offset_right = 71.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ngcld")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=365645191]
+z_index = 1
+scale = Vector2(2, 2)
+
+[node name="Circle" type="Area2D" parent="." unique_id=887558579]
+collision_layer = 2
+collision_mask = 0
+
+[node name="PanelHitbox" type="Panel" parent="Circle" unique_id=1492133227]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_we7q1")
+
+[node name="PlayerHitbox" type="CollisionShape2D" parent="Circle" unique_id=143883675]
+z_index = 1
+scale = Vector2(0.3, 0.3)
+shape = SubResource("CircleShape2D_we7q1")
+
+[node name="BorderHitbox" type="CollisionShape2D" parent="." unique_id=1527939329]
+z_index = 1
+shape = SubResource("RectangleShape2D_we7q1")

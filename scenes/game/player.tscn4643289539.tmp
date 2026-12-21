@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cdxvfvthq3kpp"]
+
+[ext_resource type="Script" uid="uid://bau5hkrvkn1su" path="res://scripts/player.gd" id="1_c0ynf"]
+[ext_resource type="Texture2D" uid="uid://40rxxtll8wjr" path="res://assets/reimu_c.png" id="1_qhwh2"]
+[ext_resource type="Texture2D" uid="uid://lbfbjltbskvm" path="res://assets/player_bullets/bullet1.png" id="2_u3rb4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ablhn"]
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_nybob"]
+speed = 2000.0
+max_speed = 2000.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lfrn8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_u3rb4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_ngcld"]
+sprite_frames = SubResource("SpriteFrames_lfrn8")
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_nybob")
+collision_shape = SubResource("CircleShape2D_ablhn")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngcld"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 20
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we7q1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7q1"]
+size = Vector2(46, 84)
+
+[node name="Player" type="CharacterBody2D" unique_id=1391402696]
+position = Vector2(358, 259)
+script = ExtResource("1_c0ynf")
+shoot_cooldown = 0.08
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=1873493841]
+spawn_data = SubResource("BulletVolleyData2D_ngcld")
+pattern_source = 4
+helper_bullets_amount = 3
+helper_fan_spread = 0.25
+helper_fan_direction_angle = -1.571
+position = Vector2(2, -53)
+
+[node name="Panel" type="Panel" parent="." unique_id=99168584]
+visible = false
+clip_children = 2
+offset_left = -67.0
+offset_top = -95.0
+offset_right = 71.0
+offset_bottom = 41.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ngcld")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=365645191]
+scale = Vector2(2, 2)
+texture = ExtResource("1_qhwh2")
+
+[node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=143883675]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_we7q1")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=812972154]
+shape = SubResource("RectangleShape2D_we7q1")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=918683384]
+wait_time = 0.1
+one_shot = true
+
+[node name="MarkerContainer" type="Node2D" parent="." unique_id=609436340]
+visible = false
+
+[node name="Marker2D" type="Marker2D" parent="MarkerContainer" unique_id=1667950101]
+position = Vector2(0, -46)
+rotation = -1.5707964
+
+[node name="Marker2D2" type="Marker2D" parent="MarkerContainer" unique_id=1870287222]
+position = Vector2(-25, -46)
+rotation = -1.5707964
+
+[node name="Marker2D3" type="Marker2D" parent="MarkerContainer" unique_id=757624119]
+position = Vector2(35, -46)
+rotation = -1.5707964
+
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

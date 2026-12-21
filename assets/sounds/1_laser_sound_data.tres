@@ -1,0 +1,8 @@
+[gd_resource type="LaserSoundData2D" format=3 uid="uid://cx4mxoehrj2g3"]
+
+[ext_resource type="AudioStream" uid="uid://dlei1l18a28h7" path="res://assets/sfx/laser.wav" id="1_toovm"]
+
+[resource]
+trigger = 3
+streams = [ExtResource("1_toovm")]
+bus = &"SFX"

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="PassiveData" format=3 uid="uid://dglr6v7n41kbn"]
+
+[ext_resource type="Script" uid="uid://kmarrvpndo3b" path="res://resources/passive_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://dqe65xg5yg862" path="res://assets/Buff Icons/critical_petal.png" id="2_8mb3b"]
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="2_attr"]
+[ext_resource type="PackedScene" uid="uid://d3s8yavtw1dhk" path="res://scenes/game/skills/passives/critical_petal.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Attr_1"]
+script = ExtResource("2_attr")
+id = &"crit_chance"
+label = "crit chance"
+suffix = "%"
+values = Array[float]([2.0, 4.0, 6.0])
+
+[sub_resource type="Resource" id="Attr_2"]
+script = ExtResource("2_attr")
+id = &"crit_dmg"
+label = "crit damage"
+suffix = "%"
+values = Array[float]([50.0, 50.0, 50.0])
+
+[sub_resource type="Resource" id="Attr_3"]
+script = ExtResource("2_attr")
+id = &"movement_reduction"
+label = "movement reduction"
+suffix = "%"
+values = Array[float]([20.0, 20.0, 20.0])
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Critical Petal"
+icon = ExtResource("2_8mb3b")
+description = "Bullets can crit for bonus damage, but you move slower"
+max_level = 3
+attributes = Array[ExtResource("2_attr")]([SubResource("Attr_1"), SubResource("Attr_2"), SubResource("Attr_3")])
+scene = ExtResource("3_scene")

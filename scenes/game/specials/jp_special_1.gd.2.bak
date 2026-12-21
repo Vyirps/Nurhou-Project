@@ -1,0 +1,173 @@
+extends SCHealthPhase
+
+# Time slow: while the boss is moving (moving_action), the game slows down (bullets, player,
+# animations, tweens: everything that runs on the game clock) and the play area turns
+# monochrome. Enemies (the boss) stay in color. When the boss stops (staying_action), time
+# goes back to normal and the colors fade back in.
+#
+# The slow-down uses Engine.time_scale, but it is never left changed while the game is
+# paused (pause menu, death screen): it goes back to 1.0 on pause and comes back on unpause.
+# It is also reset when this spell card ends or the scene is freed.
+
+@export_group("Time Slow")
+@export_range(0.05, 1.0, 0.05) var slow_scale := 0.4                       # game speed while slowed (1 = normal)
+@export_range(0.0, 2.0, 0.05, "suffix:s") var slow_ramp_time := 0.25       # real-time seconds to ease in/out
+@export_range(0.0, 1.0, 0.05) var mono_strength := 1.0                     # 1 = fully gray
+@export var mono_z_index := 2000                                           # gray overlay draws at this z; enemies are lifted above it
+
+const _SHADER_CODE := """
+shader_type canvas_item;
+
+uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
+uniform float amount = 0.0;
+
+void fragment() {
+	vec3 c = texture(screen_tex, SCREEN_UV).rgb;
+	float g = dot(c, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(mix(c, vec3(g), amount), 1.0);
+}
+"""
+
+static var _shader: Shader
+
+var _scale := 1.0            # the speed we want; only applied to Engine.time_scale while unpaused
+var _mono := 0.0
+var _slow_tween: Tween
+var _mono_rect: ColorRect
+var _mono_material: ShaderMaterial
+var _lifted := {}            # enemy -> [z_index, z_as_relative] before we lifted it
+
+func _ready() -> void:
+	set_process(false)
+
+func moving_action() -> void:
+	super()
+	_start_slow()
+
+func staying_action() -> void:
+	super()
+	_stop_slow()
+
+func deactivate() -> void:
+	super()
+	_stop_slow()
+
+func _exit_tree() -> void:
+	_kill_tween()
+	_scale = 1.0
+	Engine.time_scale = 1.0      # never leave the game slowed (Play Again, scene change)
+	_restore_enemies()
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PAUSED:
+			Engine.time_scale = 1.0          # pause menu / death screen run at normal speed
+		NOTIFICATION_UNPAUSED:
+			_apply_scale()
+
+# --- slow / resume ---
+
+func _start_slow() -> void:
+	_ensure_overlay()
+	_lift_enemies()
+	set_process(true)
+	_ramp_to(slow_scale, mono_strength)
+
+func _stop_slow() -> void:
+	if _mono_rect == null and is_equal_approx(_scale, 1.0):
+		return
+	_ramp_to(1.0, 0.0).tween_callback(_finish_resume)
+
+func _finish_resume() -> void:
+	_restore_enemies()
+	_free_overlay()
+	set_process(false)
+
+func _ramp_to(target_scale: float, target_mono: float) -> Tween:
+	_kill_tween()
+	_slow_tween = create_tween()
+	_slow_tween.set_ignore_time_scale(true)      # ramp in real time, not in slowed time
+	_slow_tween.set_parallel(true)
+	var t := maxf(slow_ramp_time, 0.001)
+	_slow_tween.tween_method(_set_scale, _scale, target_scale, t)
+	_slow_tween.tween_method(_set_mono, _mono, target_mono, t)
+	_slow_tween.chain()
+	return _slow_tween
+
+func _kill_tween() -> void:
+	if _slow_tween and _slow_tween.is_valid():
+		_slow_tween.kill()
+	_slow_tween = null
+
+func _set_scale(v: float) -> void:
+	_scale = v
+	_apply_scale()
+
+func _apply_scale() -> void:
+	if is_inside_tree() and get_tree().paused:
+		Engine.time_scale = 1.0
+	else:
+		Engine.time_scale = _scale
+
+func _set_mono(v: float) -> void:
+	_mono = v
+	if _mono_material:
+		_mono_material.set_shader_parameter(&"amount", v)
+
+# --- monochrome overlay ---
+
+func _ensure_overlay() -> void:
+	if _mono_rect and is_instance_valid(_mono_rect):
+		return
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = _SHADER_CODE
+	_mono_material = ShaderMaterial.new()
+	_mono_material.shader = _shader
+	_mono_material.set_shader_parameter(&"amount", _mono)
+	_mono_rect = ColorRect.new()
+	_mono_rect.name = "TimeSlowMono"
+	_mono_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mono_rect.top_level = true
+	_mono_rect.z_as_relative = false
+	_mono_rect.z_index = mono_z_index           # everything drawn below this z goes gray
+	_mono_rect.material = _mono_material
+	add_child(_mono_rect)                        # this phase lives inside the play area SubViewport
+	_update_overlay()
+
+func _free_overlay() -> void:
+	if _mono_rect and is_instance_valid(_mono_rect):
+		_mono_rect.queue_free()
+	_mono_rect = null
+	_mono_material = null
+
+func _process(_delta: float) -> void:
+	_update_overlay()
+
+func _update_overlay() -> void:
+	if _mono_rect == null:
+		return
+	# Cover the visible play area in world space (follows the camera / screen shake).
+	var inv := get_viewport().get_canvas_transform().affine_inverse()
+	var rect := get_viewport().get_visible_rect()
+	var margin := Vector2(64, 64)
+	_mono_rect.position = inv * (rect.position - margin)
+	_mono_rect.size = (rect.size + margin * 2.0) * inv.get_scale()
+
+# --- keep enemies in color ---
+# Anything drawn above the gray overlay's z keeps its color, so enemies are lifted over it
+# while slowed and put back afterwards.
+
+func _lift_enemies() -> void:
+	for e in get_tree().get_nodes_in_group(&"enemy"):
+		if e is CanvasItem and not _lifted.has(e):
+			_lifted[e] = [e.z_index, e.z_as_relative]
+			e.z_as_relative = false
+			e.z_index = mono_z_index + 1
+
+func _restore_enemies() -> void:
+	for e in _lifted:
+		if is_instance_valid(e):
+			e.z_index = _lifted[e][0]
+			e.z_as_relative = _lifted[e][1]
+	_lifted.clear()

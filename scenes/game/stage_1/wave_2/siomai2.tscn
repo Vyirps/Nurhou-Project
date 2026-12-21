@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dwle7usl2tt2c"]
+
+[ext_resource type="PackedScene" uid="uid://0dsv45s6lvar" path="res://scenes/game/stage_1/wave_2/siomai.tscn" id="1_11hrf"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_q2v4n"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_s575w"]
+[ext_resource type="Texture2D" uid="uid://c6u4gws5x4b6h" path="res://assets/stage_1/wave_2/siomai2.png" id="4_q2v4n"]
+
+[sub_resource type="Curve2D" id="Curve2D_56d5v"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 570, 0, 0, 0, 0, 0, 570, 200)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_3no1q"]
+script = ExtResource("3_s575w")
+curve = SubResource("Curve2D_56d5v")
+delay_next = 5.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve2D" id="Curve2D_ntgt2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, -7, 0, -7, 0, 0, 0, 0, 2000, -10)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_0lmxd"]
+script = ExtResource("3_s575w")
+curve = SubResource("Curve2D_ntgt2")
+travel_time = 8.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[node name="BaseEnemy" unique_id=144652750 instance=ExtResource("1_11hrf")]
+path_points = Array[ExtResource("2_q2v4n")]([SubResource("Resource_3no1q"), SubResource("Resource_0lmxd")])
+
+[node name="Sprite2D" parent="." index="0" unique_id=1122952807]
+texture = ExtResource("4_q2v4n")

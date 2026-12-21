@@ -1,0 +1,8 @@
+[gd_resource type="BulletSoundData2D" format=3 uid="uid://bimkaq1ujiaat"]
+
+[ext_resource type="AudioStream" uid="uid://ckan3p8kx5uep" path="res://assets/sfx/bullet_shoot_1.wav" id="1_mqhv1"]
+
+[resource]
+streams = [ExtResource("1_mqhv1")]
+bus = &"SFX"
+max_voices = 8

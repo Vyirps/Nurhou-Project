@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://b0yrh8gnpsm"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_gbyr7"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_i06rn"]
+[ext_resource type="Script" uid="uid://ugtofi65kclm" path="res://scripts/rect_target.gd" id="3_d42mw"]
+[ext_resource type="Texture2D" uid="uid://mr081evswpy2" path="res://assets/stage_6/4.png" id="4_d42mw"]
+[ext_resource type="Texture2D" uid="uid://cuq51pun7a0iu" path="res://assets/enemy_bullets/Mini Knife/Mini Knife-11.png" id="5_d42mw"]
+[ext_resource type="BulletSoundData2D" uid="uid://bimkaq1ujiaat" path="res://assets/sounds/1_bullet_sound_data.tres" id="6_e4406"]
+[ext_resource type="Texture2D" uid="uid://tbv2ka8e2mc2" path="res://assets/enemy_bullets/Big Circle/4.png" id="6_yukq3"]
+
+[sub_resource type="Resource" id="Resource_yukq3"]
+script = ExtResource("3_d42mw")
+min_x = 50.0
+max_x = 718.0
+min_y = 10.0
+max_y = 448.0
+metadata/_custom_type_script = "uid://ugtofi65kclm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d42mw"]
+size = Vector2(12, 6)
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_yukq3"]
+speed = 200.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e4406"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_d42mw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_wxyyg"]
+sprite_frames = SubResource("SpriteFrames_e4406")
+rotate_only_textures = false
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_yukq3")
+collision_shape = SubResource("RectangleShape2D_d42mw")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yukq3"]
+radius = 25.0
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_e4406"]
+speed = 200.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxyyg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yukq3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_kkm8j"]
+sprite_frames = SubResource("SpriteFrames_wxyyg")
+texture_size = Vector2(80, 80)
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_e4406")
+collision_shape = SubResource("CircleShape2D_yukq3")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_gbyr7")
+path_points = Array[ExtResource("2_i06rn")]([SubResource("Resource_yukq3")])
+loops = 5
+spawners = [NodePath("BulletSpawner2D"), NodePath("BulletSpawner2D2")]
+fade_in = true
+health = 600
+lifetime = 10.0
+power_drop_range = Vector2i(3, 4)
+point_drop_range = Vector2i(4, 5)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+texture = ExtResource("4_d42mw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_wxyyg")
+pattern_source = 9
+helper_fan_spread = 1.5
+helper_spiral_start_radius = 30.0
+helper_spiral_angle_step = 0.7
+helper_line_direction = Vector2(0, 90)
+helper_line_spacing = 50.0
+helper_flower_radius = 50.0
+helper_ellipse_radius_x = 95.0
+helper_ellipse_radius_y = 50.0
+helper_rain_band_width = 400.0
+helper_star_polygon_radius = 50.0
+helper_star_outer_radius = 100.0
+helper_star_inner_radius = 35.0
+helper_wave_width = 300.0
+helper_wave_amplitude = 24.0
+helper_circle_radius = 30.0
+helper_rectangle_size = Vector2(200, 100)
+helper_outline_corner_facing = 1
+shoot_interval_sec = 3.0
+homing_node_group = &"player"
+homing_duration_sec = 1.2
+sound_enabled = true
+sound_effects = [ExtResource("6_e4406")]
+
+[node name="BulletSpawner2D2" type="BulletSpawner2D" parent="." unique_id=1973710474]
+spawn_data = SubResource("BulletVolleyData2D_kkm8j")
+pattern_source = 3
+helper_bullets_amount = 6
+transforms_scale = 0.8
+helper_ring_radius = 50.0
+helper_ring_arc = 5.0
+helper_fan_spread = 1.5
+helper_spiral_start_radius = 30.0
+helper_spiral_angle_step = 0.7
+helper_line_direction = Vector2(0, 90)
+helper_line_spacing = 50.0
+helper_flower_radius = 70.0
+helper_rain_band_width = 400.0
+helper_star_polygon_radius = 50.0
+helper_star_outer_radius = 100.0
+helper_star_inner_radius = 35.0
+helper_wave_width = 300.0
+helper_wave_amplitude = 24.0
+helper_circle_radius = 30.0
+helper_rectangle_size = Vector2(200, 100)
+helper_outline_corner_facing = 1
+shoot_initial_delay_sec = 2.0
+spin_enabled = true
+homing_node_group = &"player"
+homing_smoothing = 1.0
+homing_duration_sec = 0.8

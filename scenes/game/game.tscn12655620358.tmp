@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bmnld3t8yu0hc"]
+
+[ext_resource type="Script" uid="uid://bn0uiv46ti6ob" path="res://scenes/game/game.gd" id="1_sul5r"]
+[ext_resource type="Texture2D" uid="uid://i3bgamfru5vy" path="res://assets/game_bg.png" id="2_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://cdxvfvthq3kpp" path="res://scenes/game/player.tscn" id="2_7h61r"]
+[ext_resource type="Script" uid="uid://goedd23npu7r" path="res://scripts/playfield.gd" id="3_kelw5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ht41c"]
+size = Vector2(827, 248)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43jmw"]
+size = Vector2(85, 934)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r54ev"]
+size = Vector2(65, 903)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnnbf"]
+size = Vector2(937, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7q1"]
+size = Vector2(100, 894.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngcld"]
+size = Vector2(38, 949)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ablhn"]
+size = Vector2(773, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fo7x4"]
+size = Vector2(768, 31)
+
+[node name="Game" type="Node2D" unique_id=2037090017]
+script = ExtResource("1_sul5r")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1150278160]
+offset_right = 1280.0
+offset_bottom = 960.0
+texture = ExtResource("2_0sr1o")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1020822193]
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 808.0
+offset_bottom = 928.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1750883868]
+handle_input_locally = false
+size = Vector2i(768, 896)
+render_target_update_mode = 4
+
+[node name="Playfield" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=102275430]
+script = ExtResource("3_kelw5")
+
+[node name="Area2D" type="Area2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1058835523]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=1531594291]
+light_mask = 2
+visibility_layer = 4
+position = Vector2(360.5, -166)
+shape = SubResource("RectangleShape2D_ht41c")
+
+[node name="Left" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=1621135214]
+position = Vector2(-98.5, 457)
+shape = SubResource("RectangleShape2D_43jmw")
+
+[node name="Right" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=1294694111]
+position = Vector2(854.5, 441.5)
+shape = SubResource("RectangleShape2D_r54ev")
+
+[node name="Bottom" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=728719358]
+position = Vector2(385.5, 950.5)
+shape = SubResource("RectangleShape2D_dnnbf")
+
+[node name="BulletFactory2D" type="BulletFactory2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1043645796]
+is_debugger_enabled = true
+use_physics_interpolation = true
+position = Vector2(2, 0)
+
+[node name="Player" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1391402696 instance=ExtResource("2_7h61r")]
+position = Vector2(374, 822)
+bullet_speed = 1000.0
+
+[node name="Boundaries" type="StaticBody2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=662678899]
+position = Vector2(220, 90)
+
+[node name="Right" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=362163897]
+position = Vector2(599, 357.75)
+shape = SubResource("RectangleShape2D_we7q1")
+
+[node name="Left" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=1454461086]
+position = Vector2(-240, 362.5)
+shape = SubResource("RectangleShape2D_ngcld")
+
+[node name="Top" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=2129905906]
+position = Vector2(165.5, -113.5)
+shape = SubResource("RectangleShape2D_ablhn")
+
+[node name="Bottom" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=1614273093]
+position = Vector2(164, 821.5)
+shape = SubResource("RectangleShape2D_fo7x4")

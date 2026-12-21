@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dohhp5nff11xj"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_jgiw0"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_dkhfg"]
+[ext_resource type="Texture2D" uid="uid://e6ttjk6f0xaf" path="res://assets/stage_4/gpu.png" id="4_apgra"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="4_ynv4r"]
+[ext_resource type="Texture2D" uid="uid://dvaolxi8n7mqs" path="res://assets/enemy_bullets/Laser/Laser-8.png" id="5_apgra"]
+[ext_resource type="LaserSoundData2D" uid="uid://cx4mxoehrj2g3" path="res://assets/sounds/1_laser_sound_data.tres" id="6_jgiw0"]
+
+[sub_resource type="Curve2D" id="Curve2D_apgra"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 570, 0, 0, 0, 0, 0, 570, 300)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_ode7d"]
+script = ExtResource("4_ynv4r")
+curve = SubResource("Curve2D_apgra")
+time_mode = 0
+delay_next = 0.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="Curve2D" id="Curve2D_71cqd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 0)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_jgiw0"]
+script = ExtResource("4_ynv4r")
+curve = SubResource("Curve2D_71cqd")
+loop_mode = 1
+delay_next = 0.0
+travel_time = 2.0
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jgiw0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_apgra")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LaserData2D" id="LaserData2D_71cqd"]
+type = 1
+length = 300.0
+active_sec = 2.0
+keep_tracking_when_active = false
+body_frames = SubResource("SpriteFrames_jgiw0")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_jgiw0")
+path_points = Array[ExtResource("2_dkhfg")]([SubResource("Resource_ode7d"), SubResource("Resource_jgiw0")])
+shoot_path = 1
+spawners = [NodePath("SHP2M_Laser")]
+health = 500
+spin_sprite = true
+power_drop_range = Vector2i(2, 3)
+point_drop_range = Vector2i(3, 4)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+texture = ExtResource("4_apgra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="SHP2M_Laser" type="LaserSpawner2D" parent="." unique_id=1888540128]
+laser_data = SubResource("LaserData2D_71cqd")
+pattern_source = 26
+helper_bullets_amount = 8
+helper_rain_jitter = 0.0
+helper_scatter_burst_radius = 40.0
+helper_rectangle_size = Vector2(200, 100)
+helper_outline_corner_facing = 1
+shoot_interval_sec = 1.5
+spin_mode = 1
+laser_target_group = &"player"
+sound_enabled = true
+sound_effects = [ExtResource("6_jgiw0")]

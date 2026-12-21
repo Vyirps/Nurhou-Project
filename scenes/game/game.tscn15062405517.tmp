@@ -1,0 +1,1349 @@
+[gd_scene format=3 uid="uid://bmnld3t8yu0hc"]
+
+[ext_resource type="Script" uid="uid://bn0uiv46ti6ob" path="res://scenes/game/game.gd" id="1_sul5r"]
+[ext_resource type="Texture2D" uid="uid://i3bgamfru5vy" path="res://assets/game_bg.png" id="2_0sr1o"]
+[ext_resource type="Script" uid="uid://kg78dh6yayvw" path="res://scenes/game/hud.gd" id="2_5jirj"]
+[ext_resource type="Script" uid="uid://goedd23npu7r" path="res://scripts/playfield.gd" id="3_kelw5"]
+[ext_resource type="Script" uid="uid://w0lvqbx136m8" path="res://scripts/dialogue_box.gd" id="3_kp23o"]
+[ext_resource type="Script" uid="uid://c50nr2e24vgpp" path="res://scripts/side_bar.gd" id="3_otnwt"]
+[ext_resource type="Texture2D" uid="uid://vjuhwrx8mref" path="res://assets/lives_star.png" id="4_2a8rs"]
+[ext_resource type="Texture2D" uid="uid://okwjr4rv6ow6" path="res://assets/characters/reimu/reimu_neutral.png" id="4_bdhmt"]
+[ext_resource type="PackedScene" uid="uid://b8pwsbk54idc6" path="res://scenes/game/characters/player_roy.tscn" id="4_lfrn8"]
+[ext_resource type="Texture2D" uid="uid://cak3q7njgd1ko" path="res://assets/bomb_star.png" id="5_4j704"]
+[ext_resource type="FontFile" uid="uid://bwe0ydea0qjv" path="res://assets/touhou.ttf" id="5_87uf6"]
+[ext_resource type="Script" uid="uid://dr6k305jtmd5q" path="res://scenes/game/area_2d.gd" id="5_lfrn8"]
+[ext_resource type="AudioStream" uid="uid://cjwnhriabfwao" path="res://assets/sfx/shoot.wav" id="6_5i0tg"]
+[ext_resource type="Script" uid="uid://dhl6m7ymah4ul" path="res://scripts/boss_bar.gd" id="6_vaxfo"]
+[ext_resource type="Script" uid="uid://c86s61fsofhq7" path="res://scripts/skill_slot.gd" id="7_3xj4h"]
+[ext_resource type="Script" uid="uid://c8bi7fnbiaour" path="res://scripts/boss_bonus.gd" id="9_ftsea"]
+[ext_resource type="Texture2D" uid="uid://bkl8ikkwve1gt" path="res://assets/characters/reimu/reimu_spellcard.png" id="12_5v6r0"]
+[ext_resource type="Script" uid="uid://b140b32ytmu6b" path="res://scripts/spell_card.gd" id="12_uyinl"]
+[ext_resource type="Texture2D" uid="uid://c3c2eo2dx0eji" path="res://assets/stage_clear.png" id="14_10c2w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2a8rs"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87uf6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ngcld"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftsea"]
+bg_color = Color(0, 0, 0, 0.49411765)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4j704"]
+bg_color = Color(0.92941177, 0.8039216, 0.16470589, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kp23o"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2509804, 0.105882354, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kdlh"]
+bg_color = Color(0, 0, 0, 0.6784314)
+
+[sub_resource type="FontVariation" id="FontVariation_fo7x4"]
+base_font = ExtResource("5_87uf6")
+spacing_glyph = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we7q1"]
+bg_color = Color(0.9843137, 0, 0, 0.49019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5v6r0"]
+bg_color = Color(0.05490196, 0.10980392, 0.5372549, 0.49019608)
+
+[sub_resource type="FontVariation" id="FontVariation_ngcld"]
+base_font = ExtResource("5_87uf6")
+spacing_glyph = 10
+
+[sub_resource type="FontVariation" id="FontVariation_10c2w"]
+base_font = ExtResource("5_87uf6")
+
+[sub_resource type="FontVariation" id="FontVariation_pg2xm"]
+base_font = ExtResource("5_87uf6")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qpyd4"]
+size = Vector2(773, 199)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ht41c"]
+size = Vector2(827, 248)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43jmw"]
+size = Vector2(85, 934)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r54ev"]
+size = Vector2(65, 903)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnnbf"]
+size = Vector2(937, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7q1"]
+size = Vector2(100, 894.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngcld"]
+size = Vector2(38, 949)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ablhn"]
+size = Vector2(773, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fo7x4"]
+size = Vector2(768, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5033"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ur6hb"]
+size = Vector2(161, 59)
+
+[node name="Game" type="Node2D" unique_id=2037090017]
+script = ExtResource("1_sul5r")
+difficulty = 2
+
+[node name="HUD" type="Control" parent="." unique_id=302403558]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_5jirj")
+
+[node name="SideBar" type="MarginContainer" parent="HUD" unique_id=1560114877 node_paths=PackedStringArray("ability_slots", "passive_slots")]
+layout_mode = 1
+offset_left = 808.0
+offset_top = 32.0
+offset_right = 1280.0
+offset_bottom = 928.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+script = ExtResource("3_otnwt")
+ability_slots = [NodePath("Content/Abilities/AbilitiesGrid/Ability1"), NodePath("Content/Abilities/AbilitiesGrid/Ability2"), NodePath("Content/Abilities/AbilitiesGrid/Ability3")]
+passive_slots = [NodePath("Content/Passives/PassiveGrid/Passive1")]
+
+[node name="Content" type="VBoxContainer" parent="HUD/SideBar" unique_id=1260244269]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Difficulty" type="Label" parent="HUD/SideBar/Content" unique_id=1307867038]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0.5372549, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Normal Mode"
+horizontal_alignment = 1
+
+[node name="Stage" type="Label" parent="HUD/SideBar/Content" unique_id=103260438]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Stage 6"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="HUD/SideBar/Content" unique_id=107689300]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Score" type="GridContainer" parent="HUD/SideBar/Content" unique_id=1083664270]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="HScoreLabel" type="Label" parent="HUD/SideBar/Content/Score" unique_id=2057594809]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8509804, 0.85882354, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "High-Score"
+
+[node name="HScoreValue" type="Label" parent="HUD/SideBar/Content/Score" unique_id=1590401604]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 30
+text = "000000069"
+
+[node name="ScoreLabel" type="Label" parent="HUD/SideBar/Content/Score" unique_id=139441355]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8509804, 0.85882354, 0.9254902, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Score"
+
+[node name="ScoreValue" type="Label" parent="HUD/SideBar/Content/Score" unique_id=1641787097]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 30
+text = "000000069"
+
+[node name="Spacer" type="Label" parent="HUD/SideBar/Content/Score" unique_id=975828347]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_constants/shadow_outline_size = 0
+text = "aaaaaaaaaaaaaa"
+
+[node name="Spacer2" type="Control" parent="HUD/SideBar/Content" unique_id=1523977660]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerBomb" type="GridContainer" parent="HUD/SideBar/Content" unique_id=192448170]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="PlayerLabel" type="Label" parent="HUD/SideBar/Content/PlayerBomb" unique_id=57863926]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Player"
+vertical_alignment = 1
+
+[node name="PlayerFill" type="HBoxContainer" parent="HUD/SideBar/Content/PlayerBomb" unique_id=451182524]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerValue" type="TextureRect" parent="HUD/SideBar/Content/PlayerBomb/PlayerFill" unique_id=1822617158]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_2a8rs")
+expand_mode = 2
+
+[node name="BombLabel" type="Label" parent="HUD/SideBar/Content/PlayerBomb" unique_id=988327053]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.84705883, 0.8980392, 0.85490197, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Bomb"
+vertical_alignment = 1
+
+[node name="BombFill" type="HBoxContainer" parent="HUD/SideBar/Content/PlayerBomb" unique_id=100254017]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+
+[node name="BombValue" type="TextureRect" parent="HUD/SideBar/Content/PlayerBomb/BombFill" unique_id=165302310]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("5_4j704")
+expand_mode = 2
+
+[node name="Spacer" type="Label" parent="HUD/SideBar/Content/PlayerBomb" unique_id=832576170]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_constants/shadow_outline_size = 0
+text = "aaaaaaaaaaaaaa"
+
+[node name="Spacer3" type="Control" parent="HUD/SideBar/Content" unique_id=382275887]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PowerGraze" type="GridContainer" parent="HUD/SideBar/Content" unique_id=1932530383]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="PowerLabel" type="Label" parent="HUD/SideBar/Content/PowerGraze" unique_id=1323354573]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.76862746, 0.42352942, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Power"
+
+[node name="Control" type="Control" parent="HUD/SideBar/Content/PowerGraze" unique_id=200429743]
+layout_mode = 2
+
+[node name="PowerBar" type="ProgressBar" parent="HUD/SideBar/Content/PowerGraze/Control" unique_id=1611148570]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 161.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_2a8rs")
+theme_override_styles/fill = SubResource("StyleBoxFlat_87uf6")
+max_value = 125.0
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="PowerValue" type="Label" parent="HUD/SideBar/Content/PowerGraze/Control" unique_id=1713601665]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 47.0
+offset_bottom = 15.5
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 30
+text = "25"
+
+[node name="GrazeLabel" type="Label" parent="HUD/SideBar/Content/PowerGraze" unique_id=696572216]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.27058825, 0.44313726, 0.3019608, 1)
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.007843138, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Graze"
+
+[node name="GrazeValue" type="Label" parent="HUD/SideBar/Content/PowerGraze" unique_id=761343955]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 30
+text = "25"
+
+[node name="Spacer" type="Label" parent="HUD/SideBar/Content/PowerGraze" unique_id=2146038345]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_constants/shadow_outline_size = 0
+text = "aaaaaaaaaaaaaa"
+
+[node name="Spacer4" type="Control" parent="HUD/SideBar/Content" unique_id=652785813]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Abilities" type="VBoxContainer" parent="HUD/SideBar/Content" unique_id=1465432606]
+custom_minimum_size = Vector2(0, 160)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="AbilitiesLabel" type="Label" parent="HUD/SideBar/Content/Abilities" unique_id=1350492453]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Abilities"
+vertical_alignment = 1
+
+[node name="AbilitiesGrid" type="GridContainer" parent="HUD/SideBar/Content/Abilities" unique_id=867181788]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="Ability1" type="VBoxContainer" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid" unique_id=1884287726 node_paths=PackedStringArray("icon", "level_label", "cd_panel", "time_left")]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("7_3xj4h")
+icon = NodePath("AspectRatioContainer/AbilityPanel/AbilityIcon")
+level_label = NodePath("Level")
+cd_panel = NodePath("AspectRatioContainer/CDPanel")
+time_left = NodePath("AspectRatioContainer/CDPanel/TimeLeft")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1" unique_id=1948365397]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AbilityPanel" type="Panel" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1/AspectRatioContainer" unique_id=1653727919]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ngcld")
+
+[node name="AbilityIcon" type="TextureRect" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1/AspectRatioContainer/AbilityPanel" unique_id=674116815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bdhmt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CDPanel" type="Panel" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1/AspectRatioContainer" unique_id=1092613999]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ftsea")
+
+[node name="TimeLeft" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1/AspectRatioContainer/CDPanel" unique_id=889252914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -14.5
+offset_right = 22.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.5568628, 0.6901961, 0.7764706, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "20"
+horizontal_alignment = 1
+
+[node name="Keybind" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1/AspectRatioContainer" unique_id=1805840066]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "Q"
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability1" unique_id=1003443247]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Ability2" type="VBoxContainer" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid" unique_id=1977595998 node_paths=PackedStringArray("icon", "level_label", "cd_panel", "time_left")]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("7_3xj4h")
+icon = NodePath("AspectRatioContainer/AbilityPanel/AbilityIcon")
+level_label = NodePath("Level")
+cd_panel = NodePath("AspectRatioContainer/CDPanel")
+time_left = NodePath("AspectRatioContainer/CDPanel/TimeLeft")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2" unique_id=796846642]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AbilityPanel" type="Panel" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2/AspectRatioContainer" unique_id=1195200685]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ngcld")
+
+[node name="AbilityIcon" type="TextureRect" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2/AspectRatioContainer/AbilityPanel" unique_id=678942786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bdhmt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CDPanel" type="Panel" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2/AspectRatioContainer" unique_id=875420734]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ftsea")
+
+[node name="TimeLeft" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2/AspectRatioContainer/CDPanel" unique_id=1736279855]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -14.5
+offset_right = 22.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.5568628, 0.6901961, 0.7764706, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "20"
+horizontal_alignment = 1
+
+[node name="Keybind" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2/AspectRatioContainer" unique_id=1944886839]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "E"
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability2" unique_id=1098664750]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Ability3" type="VBoxContainer" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid" unique_id=1698396435 node_paths=PackedStringArray("icon", "level_label", "cd_panel", "time_left")]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("7_3xj4h")
+icon = NodePath("AspectRatioContainer/AbilityPanel/AbilityIcon")
+level_label = NodePath("Level")
+cd_panel = NodePath("AspectRatioContainer/CDPanel")
+time_left = NodePath("AspectRatioContainer/CDPanel/TimeLeft")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3" unique_id=1776956326]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AbilityPanel" type="Panel" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3/AspectRatioContainer" unique_id=114431084]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ngcld")
+
+[node name="AbilityIcon" type="TextureRect" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3/AspectRatioContainer/AbilityPanel" unique_id=2132545484]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bdhmt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CDPanel" type="Panel" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3/AspectRatioContainer" unique_id=648972685]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ftsea")
+
+[node name="TimeLeft" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3/AspectRatioContainer/CDPanel" unique_id=1314576720]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -14.5
+offset_right = 22.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.5568628, 0.6901961, 0.7764706, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "20"
+horizontal_alignment = 1
+
+[node name="Keybind" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3/AspectRatioContainer" unique_id=1470817953]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "Z"
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="HUD/SideBar/Content/Abilities/AbilitiesGrid/Ability3" unique_id=1658493881]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Spacer5" type="Control" parent="HUD/SideBar/Content" unique_id=1126869913]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Passives" type="VBoxContainer" parent="HUD/SideBar/Content" unique_id=1565992487]
+custom_minimum_size = Vector2(0, 160)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="PassivesLabel" type="Label" parent="HUD/SideBar/Content/Passives" unique_id=1440831472]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Passives"
+vertical_alignment = 1
+
+[node name="PassiveGrid" type="GridContainer" parent="HUD/SideBar/Content/Passives" unique_id=119798524]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="Passive1" type="VBoxContainer" parent="HUD/SideBar/Content/Passives/PassiveGrid" unique_id=1790866505 node_paths=PackedStringArray("icon", "level_label")]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("7_3xj4h")
+icon = NodePath("AspectRatioContainer/PassivePanel/PassiveIcon")
+level_label = NodePath("Level")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HUD/SideBar/Content/Passives/PassiveGrid/Passive1" unique_id=1287567714]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PassivePanel" type="Panel" parent="HUD/SideBar/Content/Passives/PassiveGrid/Passive1/AspectRatioContainer" unique_id=140984292]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ngcld")
+
+[node name="PassiveIcon" type="TextureRect" parent="HUD/SideBar/Content/Passives/PassiveGrid/Passive1/AspectRatioContainer/PassivePanel" unique_id=599077550]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bdhmt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Level" type="Label" parent="HUD/SideBar/Content/Passives/PassiveGrid/Passive1" unique_id=1448290453]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Overlay" type="Control" parent="HUD" unique_id=1275676045]
+clip_contents = true
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 808.0
+offset_bottom = 928.0
+
+[node name="BossBar" type="Control" parent="HUD/Overlay" unique_id=854159042]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_vaxfo")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Overlay/BossBar" unique_id=1466288353]
+layout_mode = 0
+offset_right = 768.0
+offset_bottom = 26.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Overlay/BossBar/MarginContainer" unique_id=383204962]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EnemyText" type="Label" parent="HUD/Overlay/BossBar/MarginContainer/HBoxContainer" unique_id=1294176509]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.9647059, 0.85490197, 0.019607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 20
+text = "Enemy"
+horizontal_alignment = 1
+
+[node name="PhaseProgress" type="HBoxContainer" parent="HUD/Overlay/BossBar/MarginContainer/HBoxContainer" unique_id=138988259]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="PhaseValue" type="Label" parent="HUD/Overlay/BossBar/MarginContainer/HBoxContainer/PhaseProgress" unique_id=1430863861]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0.5372549, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "1"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="HUD/Overlay/BossBar/MarginContainer/HBoxContainer/PhaseProgress" unique_id=621520204]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PhaseBar" type="ProgressBar" parent="HUD/Overlay/BossBar/MarginContainer/HBoxContainer/PhaseProgress/Control" unique_id=955640858]
+custom_minimum_size = Vector2(-1, 7)
+custom_maximum_size = Vector2(-1, 7)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_4j704")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kp23o")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="TimeLeft" type="Label" parent="HUD/Overlay/BossBar/MarginContainer/HBoxContainer" unique_id=1297869012]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.5568628, 0.6901961, 0.7764706, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "01"
+horizontal_alignment = 1
+
+[node name="DialogueBox" type="Control" parent="HUD/Overlay" unique_id=1171158408]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_kp23o")
+
+[node name="PlayerPortrait" type="TextureRect" parent="HUD/Overlay/DialogueBox" unique_id=855169188]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 344.0
+offset_right = 256.0
+offset_bottom = 856.0
+grow_vertical = 0
+texture = ExtResource("4_bdhmt")
+
+[node name="BossPortrait" type="TextureRect" parent="HUD/Overlay/DialogueBox" unique_id=1047767363]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 472.0
+offset_top = 344.0
+offset_right = 728.0
+offset_bottom = 856.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_bdhmt")
+
+[node name="TextPanel" type="PanelContainer" parent="HUD/Overlay/DialogueBox" unique_id=879975031]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 64.5
+offset_top = 687.0
+offset_right = 663.5
+offset_bottom = 802.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1kdlh")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Overlay/DialogueBox/TextPanel" unique_id=1312527794]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="Dialogue" type="Label" parent="HUD/Overlay/DialogueBox/TextPanel/MarginContainer" unique_id=324600704]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.67058825, 0.6392157, 0.76862746, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 30
+text = "Hello"
+autowrap_mode = 3
+clip_text = true
+
+[node name="BossLabel" type="VBoxContainer" parent="HUD/Overlay/DialogueBox" unique_id=1587339575]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 307.0
+offset_top = 612.0
+offset_right = 673.0
+offset_bottom = 706.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="BossDesc" type="Label" parent="HUD/Overlay/DialogueBox/BossLabel" unique_id=1576778661]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.67058825, 0.6392157, 0.76862746, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "The Youkai of Darkness"
+horizontal_alignment = 1
+
+[node name="BossName" type="Label" parent="HUD/Overlay/DialogueBox/BossLabel" unique_id=1833981194]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.67058825, 0.6392157, 0.76862746, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4627451)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Arjoe"
+horizontal_alignment = 1
+
+[node name="BossBonus" type="VBoxContainer" parent="HUD/Overlay" unique_id=1070902952]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -245.5
+offset_top = 28.0
+offset_right = 245.5
+offset_bottom = 229.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+script = ExtResource("9_ftsea")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Overlay/BossBonus" unique_id=229652497]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_right = 80
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Overlay/BossBonus/MarginContainer" unique_id=1351125538]
+layout_mode = 2
+
+[node name="BonusLabel" type="Label" parent="HUD/Overlay/BossBonus/MarginContainer/HBoxContainer" unique_id=1850018565]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0.5372549, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "BONUS"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="HUD/Overlay/BossBonus/MarginContainer/HBoxContainer" unique_id=53949882]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BonusValue" type="Label" parent="HUD/Overlay/BossBonus/MarginContainer/HBoxContainer" unique_id=126078272]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0.5372549, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 28
+text = "67420"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Overlay/BossBonus" unique_id=1552254842]
+layout_mode = 2
+
+[node name="SCBonusLabel" type="Label" parent="HUD/Overlay/BossBonus/VBoxContainer" unique_id=1808466648]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.92156863, 0.011764706, 0.019607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_fo7x4")
+theme_override_font_sizes/font_size = 28
+text = "Spell Card Bonus!"
+horizontal_alignment = 1
+
+[node name="SCBonusValue" type="Label" parent="HUD/Overlay/BossBonus/VBoxContainer" unique_id=1709724619]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.9529412, 0.46666667, 0.49411765, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_fo7x4")
+theme_override_font_sizes/font_size = 54
+text = "+400000"
+horizontal_alignment = 1
+
+[node name="SpellCard" type="Control" parent="HUD/Overlay" unique_id=51232150]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_uyinl")
+
+[node name="SCPlayer" type="Control" parent="HUD/Overlay/SpellCard" unique_id=1985819161]
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 192.0
+offset_right = 296.0
+offset_bottom = 704.0
+
+[node name="SCPlayerImage" type="TextureRect" parent="HUD/Overlay/SpellCard/SCPlayer" unique_id=1635459169]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_5v6r0")
+
+[node name="Panel" type="Panel" parent="HUD/Overlay/SpellCard/SCPlayer" unique_id=1043310108]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -112.0
+offset_right = 48.0
+offset_bottom = -76.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_we7q1")
+
+[node name="SCPlayerLabel" type="Label" parent="HUD/Overlay/SpellCard/SCPlayer/Panel" unique_id=350334911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Hollow Purple"
+vertical_alignment = 1
+
+[node name="SCBoss" type="Control" parent="HUD/Overlay/SpellCard" unique_id=110106648]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -256.0
+offset_right = -40.0
+offset_bottom = 256.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="SCBossImage" type="TextureRect" parent="HUD/Overlay/SpellCard/SCBoss" unique_id=897024804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_5v6r0")
+
+[node name="Panel" type="Panel" parent="HUD/Overlay/SpellCard/SCBoss" unique_id=518638770]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -112.0
+offset_bottom = -76.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5v6r0")
+
+[node name="SCBossLabel" type="Label" parent="HUD/Overlay/SpellCard/SCBoss/Panel" unique_id=1039885953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.8392157, 0.8117647, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_87uf6")
+theme_override_font_sizes/font_size = 24
+text = "Hollow Purple"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FullPowerLabel" type="Label" parent="HUD/Overlay" unique_id=197755707]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -14.5
+offset_right = 207.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.74509805, 0.6862745, 0.90588236, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_fo7x4")
+theme_override_font_sizes/font_size = 28
+text = "Full Power Mode!!"
+horizontal_alignment = 1
+
+[node name="StageClear" type="Control" parent="HUD/Overlay" unique_id=703907910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD/Overlay/StageClear" unique_id=471915487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_10c2w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Overlay/StageClear" unique_id=378289456]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -251.75
+offset_top = -270.5
+offset_right = 251.75
+offset_bottom = 270.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="StageClearLabel" type="Label" parent="HUD/Overlay/StageClear/VBoxContainer" unique_id=853149223]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.92941177, 0.92156863, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_ngcld")
+theme_override_font_sizes/font_size = 24
+text = "Stage Clear"
+
+[node name="GridContainer" type="GridContainer" parent="HUD/Overlay/StageClear/VBoxContainer" unique_id=1255943388]
+layout_mode = 2
+columns = 5
+
+[node name="StageMPD" type="Label" parent="HUD/Overlay/StageClear/VBoxContainer/GridContainer" unique_id=1809313216]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.88235295, 0.85490197, 0.92156863, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_ngcld")
+theme_override_font_sizes/font_size = 24
+text = "Stage"
+
+[node name="StageTimes" type="Label" parent="HUD/Overlay/StageClear/VBoxContainer/GridContainer" unique_id=713853693]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88235295, 0.85490197, 0.92156863, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_ngcld")
+theme_override_font_sizes/font_size = 24
+text = "*"
+horizontal_alignment = 1
+
+[node name="StageMPR" type="Label" parent="HUD/Overlay/StageClear/VBoxContainer/GridContainer" unique_id=1317464471]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88235295, 0.85490197, 0.92156863, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_10c2w")
+theme_override_font_sizes/font_size = 24
+text = "1000"
+horizontal_alignment = 1
+
+[node name="StageEquals" type="Label" parent="HUD/Overlay/StageClear/VBoxContainer/GridContainer" unique_id=516113353]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88235295, 0.85490197, 0.92156863, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_ngcld")
+theme_override_font_sizes/font_size = 24
+text = "="
+horizontal_alignment = 1
+
+[node name="StageProduct" type="Label" parent="HUD/Overlay/StageClear/VBoxContainer/GridContainer" unique_id=248269688]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.88235295, 0.85490197, 0.92156863, 1)
+theme_override_colors/font_shadow_color = Color(0.2509804, 0.105882354, 0, 0.4627451)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_pg2xm")
+theme_override_font_sizes/font_size = 24
+text = "1000"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Overlay/StageClear/VBoxContainer" unique_id=710878290]
+layout_mode = 2
+
+[node name="BG" type="TextureRect" parent="." unique_id=1150278160]
+offset_right = 1280.0
+offset_bottom = 960.0
+texture = ExtResource("2_0sr1o")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1020822193]
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 808.0
+offset_bottom = 928.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1750883868]
+handle_input_locally = false
+size = Vector2i(768, 896)
+render_target_update_mode = 4
+
+[node name="BackgroundController" type="Control" parent="SubViewportContainer/SubViewport" unique_id=2002794890]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="StageBG1" type="TextureRect" parent="SubViewportContainer/SubViewport/BackgroundController" unique_id=1786483819]
+custom_maximum_size = Vector2(768, 896)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_right = 384.0
+offset_bottom = 896.0
+grow_horizontal = 2
+texture = ExtResource("2_0sr1o")
+
+[node name="StageBG2" type="TextureRect" parent="SubViewportContainer/SubViewport/BackgroundController" unique_id=301397050]
+custom_maximum_size = Vector2(768, 896)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -896.0
+offset_right = 384.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_0sr1o")
+
+[node name="SpellCardBG" type="TextureRect" parent="SubViewportContainer/SubViewport/BackgroundController" unique_id=1871166576]
+custom_maximum_size = Vector2(768, 896)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_right = 384.0
+offset_bottom = 896.0
+grow_horizontal = 2
+texture = ExtResource("2_0sr1o")
+
+[node name="Playfield" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=102275430]
+script = ExtResource("3_kelw5")
+
+[node name="PointsArea" type="Area2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1535351431]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/PointsArea" unique_id=1440392874]
+position = Vector2(383.5, 82.5)
+shape = SubResource("RectangleShape2D_qpyd4")
+
+[node name="Area2D" type="Area2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1058835523]
+visible = false
+collision_layer = 4
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=1531594291]
+light_mask = 2
+visibility_layer = 4
+position = Vector2(360.5, -166)
+shape = SubResource("RectangleShape2D_ht41c")
+
+[node name="Left" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=1621135214]
+position = Vector2(-98.5, 457)
+shape = SubResource("RectangleShape2D_43jmw")
+
+[node name="Right" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=1294694111]
+position = Vector2(854.5, 441.5)
+shape = SubResource("RectangleShape2D_r54ev")
+
+[node name="Bottom" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D" unique_id=728719358]
+position = Vector2(385.5, 950.5)
+shape = SubResource("RectangleShape2D_dnnbf")
+
+[node name="BulletFactory2D" type="BulletFactory2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1043645796]
+position = Vector2(2, 0)
+
+[node name="Player" parent="SubViewportContainer/SubViewport/Playfield" unique_id=216297582 instance=ExtResource("4_lfrn8")]
+
+[node name="Boundaries" type="StaticBody2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=662678899]
+position = Vector2(220, 90)
+
+[node name="Right" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=362163897]
+position = Vector2(599, 357.75)
+shape = SubResource("RectangleShape2D_we7q1")
+
+[node name="Left" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=1454461086]
+position = Vector2(-240, 362.5)
+shape = SubResource("RectangleShape2D_ngcld")
+
+[node name="Top" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=2129905906]
+position = Vector2(165.5, -113.5)
+shape = SubResource("RectangleShape2D_ablhn")
+
+[node name="Bottom" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Boundaries" unique_id=1614273093]
+position = Vector2(164, 821.5)
+shape = SubResource("RectangleShape2D_fo7x4")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=244293099]
+position = Vector2(251, 83)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/CharacterBody2D" unique_id=1763045196]
+shape = SubResource("RectangleShape2D_x5033")
+
+[node name="Area2D2" type="Area2D" parent="SubViewportContainer/SubViewport/Playfield" unique_id=523254539 groups=["enemy"]]
+position = Vector2(251, 83)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("5_lfrn8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewportContainer/SubViewport/Playfield/Area2D2" unique_id=1942822364]
+shape = SubResource("RectangleShape2D_ur6hb")
+
+[node name="ShootFX" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport/Playfield" unique_id=1844657170]
+stream = ExtResource("6_5i0tg")
+volume_db = -20.0

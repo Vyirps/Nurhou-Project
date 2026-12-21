@@ -1,0 +1,663 @@
+[gd_scene format=3 uid="uid://b1uwjw2w4psj1"]
+
+[ext_resource type="Script" uid="uid://dey0xinfp4mr8" path="res://scenes/menu/menu.gd" id="1_i6lef"]
+[ext_resource type="FontFile" uid="uid://bwe0ydea0qjv" path="res://assets/general/touhou.ttf" id="1_yqeox"]
+[ext_resource type="AudioStream" uid="uid://cvmsyynueq72g" path="res://assets/bgm/MainMenu/[Official] Until Then Original Soundtrack - Time Is Tearing Us Apart.mp3" id="2_7jp70"]
+[ext_resource type="Script" uid="uid://bstp3kf5oh0it" path="res://scenes/menu/tou_header.gd" id="2_con2f"]
+[ext_resource type="Texture2D" uid="uid://cql32xyfylu61" path="res://assets/loading_bg/Touhou loading screem test.png" id="2_i42df"]
+[ext_resource type="Script" uid="uid://cgm0cgmwjwi4" path="res://scenes/menu/start_game_button.gd" id="2_vjb58"]
+[ext_resource type="Script" uid="uid://mvsfmu41hgvg" path="res://scenes/menu/hou_header.gd" id="3_mhnvy"]
+[ext_resource type="Script" uid="uid://bjbjcvjql13cm" path="res://scenes/menu/mid.gd" id="4_13sgg"]
+[ext_resource type="Script" uid="uid://clq0rpy6kbdvv" path="res://scenes/menu/ma_header.gd" id="5_g3eks"]
+[ext_resource type="Script" uid="uid://cc2c6xedkpwck" path="res://scenes/menu/kyou_header.gd" id="6_v86rl"]
+[ext_resource type="Script" uid="uid://b2rmfafcsm7pf" path="res://scenes/menu/title.gd" id="7_13sgg"]
+[ext_resource type="Script" uid="uid://dwo2b5owwdkaj" path="res://scenes/menu/options_button.gd" id="10_70i5f"]
+[ext_resource type="PackedScene" uid="uid://o84b3c2f70ov" path="res://scenes/difficulty.tscn" id="11_i42df"]
+[ext_resource type="Script" uid="uid://blnlj7ae1w1dq" path="res://scenes/menu/quit_button.gd" id="11_mj5lg"]
+[ext_resource type="Script" uid="uid://dhahmh057piw5" path="res://scenes/menu/color_rect.gd" id="12_ufwb2"]
+
+[sub_resource type="Gradient" id="Gradient_13sgg"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fo7x4"]
+gradient = SubResource("Gradient_13sgg")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ngcld"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4h3mk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yqeox"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vjb58"]
+
+[node name="Menu" type="Control" unique_id=411781409]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i6lef")
+menu_bgm = ExtResource("2_7jp70")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=225373659]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_i42df")
+
+[node name="GrayScreen" type="ColorRect" parent="." unique_id=1475323739]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18431373, 0.18431373, 0.18431373, 0.27450982)
+
+[node name="Label" type="Label" parent="." unique_id=1993811945]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -301.5
+offset_top = -80.0
+offset_right = 301.5
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7137255, 0.7176471, 0.58431375, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 35
+text = "Touhou Fangame (Credits to ZUN)"
+
+[node name="GameTitle" type="Control" parent="." unique_id=662962597]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="touHeader" type="Label" parent="GameTitle" unique_id=318821584]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -377.5
+offset_right = 70.0
+offset_bottom = -236.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 140
+text = "東"
+script = ExtResource("2_con2f")
+
+[node name="touSubheader" type="Label" parent="GameTitle/touHeader" unique_id=1317249103]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 149.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "nur"
+
+[node name="houHeader" type="Label" parent="GameTitle" unique_id=1248593791]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -227.5
+offset_right = 70.0
+offset_bottom = -86.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 140
+text = "方"
+script = ExtResource("3_mhnvy")
+
+[node name="houSubheader" type="Label" parent="GameTitle/houHeader" unique_id=125105852]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 149.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "hou"
+
+[node name="mid" type="Control" parent="GameTitle" unique_id=74640753]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+pivot_offset = Vector2(20, 20)
+script = ExtResource("4_13sgg")
+
+[node name="kouHeader" type="Label" parent="GameTitle/mid" unique_id=1051290337]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -77.5
+offset_right = 70.0
+offset_bottom = 63.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(70, 70.5)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 140
+text = "紅"
+
+[node name="TextureRect" type="TextureRect" parent="GameTitle/mid/kouHeader" unique_id=763246471]
+layout_mode = 0
+offset_left = -78.0
+offset_right = 152.0
+offset_bottom = 154.5
+texture = SubResource("GradientTexture2D_fo7x4")
+
+[node name="kouSubheader" type="Label" parent="GameTitle/mid" unique_id=2035709773]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = 9.0
+offset_right = -19.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "kou"
+
+[node name="TextureRect" type="TextureRect" parent="GameTitle/mid/kouSubheader" unique_id=473404539]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 3.0
+offset_right = 153.0
+offset_bottom = 67.0
+texture = SubResource("GradientTexture2D_fo7x4")
+
+[node name="maHeader" type="Label" parent="GameTitle" unique_id=1067740670]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = 72.5
+offset_right = 70.0
+offset_bottom = 213.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 140
+text = "魔"
+script = ExtResource("5_g3eks")
+
+[node name="maSubheader" type="Label" parent="GameTitle/maHeader" unique_id=911741216]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = 16.0
+offset_right = -19.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "ma"
+
+[node name="kyouHeader" type="Label" parent="GameTitle" unique_id=1595099331]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = 222.5
+offset_right = 70.0
+offset_bottom = 363.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 140
+text = "郷"
+script = ExtResource("6_v86rl")
+
+[node name="kyouSubheader" type="Label" parent="GameTitle/kyouHeader" unique_id=784961766]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = 16.0
+offset_right = 8.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "kyou"
+
+[node name="title" type="Label" parent="GameTitle" unique_id=255038337]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = -278.0
+offset_right = 475.0
+offset_bottom = -131.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.0594149
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 30
+text = "the Southeastern Hazed Cebu City"
+script = ExtResource("7_13sgg")
+
+[node name="subTitle" type="Label" parent="GameTitle/title" unique_id=1742233236]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -313.0742
+offset_top = -41.446823
+offset_right = 348.92578
+offset_bottom = 19.553177
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 40
+text = "the Embodiment of Purple Hollow"
+horizontal_alignment = 1
+
+[node name="MenuButtons" type="Control" parent="." unique_id=1994032457]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="StartGameButton" type="Button" parent="MenuButtons" unique_id=2093997702]
+layout_mode = 0
+offset_left = 839.0
+offset_top = 460.0
+offset_right = 1277.0
+offset_bottom = 509.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5529412)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngcld")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4h3mk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yqeox")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vjb58")
+text = "Start Game"
+alignment = 0
+script = ExtResource("2_vjb58")
+next_scene = ExtResource("11_i42df")
+
+[node name="OptionsButton" type="Button" parent="MenuButtons" unique_id=1922208169]
+layout_mode = 0
+offset_left = 811.0
+offset_top = 521.0
+offset_right = 1279.0
+offset_bottom = 570.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5529412)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngcld")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4h3mk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yqeox")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vjb58")
+text = "Options"
+alignment = 0
+script = ExtResource("10_70i5f")
+
+[node name="QuitButton" type="Button" parent="MenuButtons" unique_id=654038757]
+layout_mode = 0
+offset_left = 783.0
+offset_top = 582.0
+offset_right = 1278.0
+offset_bottom = 631.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5529412)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngcld")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4h3mk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yqeox")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vjb58")
+text = "Quit"
+alignment = 0
+script = ExtResource("11_mj5lg")
+
+[node name="WhiteScreen" type="ColorRect" parent="." unique_id=1836361055]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_ufwb2")
+
+[node name="BlackScreen" type="ColorRect" parent="." unique_id=1113314346]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Options" type="MarginContainer" parent="." unique_id=370676826]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="GridContainer" type="GridContainer" parent="Options" unique_id=2085850592]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="LifeLabel" type="Label" parent="Options/GridContainer" unique_id=467794316]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81960785, 0.2784314, 0.32156864, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "Life"
+
+[node name="LifeSelect" type="HBoxContainer" parent="Options/GridContainer" unique_id=839983921]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="1" type="Label" parent="Options/GridContainer/LifeSelect" unique_id=1216180528]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "1"
+
+[node name="2" type="Label" parent="Options/GridContainer/LifeSelect" unique_id=1336718559]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.7254902, 0.09019608, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "2"
+
+[node name="BombLabel" type="Label" parent="Options/GridContainer" unique_id=1153880056]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "Bomb"
+
+[node name="BombSelect" type="HBoxContainer" parent="Options/GridContainer" unique_id=127521783]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="1" type="Label" parent="Options/GridContainer/BombSelect" unique_id=1699238261]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "0"
+
+[node name="Invincible" type="Label" parent="Options/GridContainer" unique_id=1188509690]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "Invincible"
+
+[node name="InvincibleSelect" type="HBoxContainer" parent="Options/GridContainer" unique_id=1342736825]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="1" type="Label" parent="Options/GridContainer/InvincibleSelect" unique_id=1433611499]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "Yes"
+
+[node name="2" type="Label" parent="Options/GridContainer/InvincibleSelect" unique_id=1381057455]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "No"
+
+[node name="BGMVolumeLabel" type="Label" parent="Options/GridContainer" unique_id=159372798]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "BGM Volume"
+
+[node name="BGMSelect" type="Label" parent="Options/GridContainer" unique_id=1765260639]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "100%"
+
+[node name="SFXVolumeLabel" type="Label" parent="Options/GridContainer" unique_id=1213016263]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "SFX Volume"
+
+[node name="SFXSelect" type="Label" parent="Options/GridContainer" unique_id=873341956]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "50%"
+
+[node name="Back" type="Label" parent="Options/GridContainer" unique_id=82860600]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4627451)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_font_sizes/font_size = 60
+text = "Back"

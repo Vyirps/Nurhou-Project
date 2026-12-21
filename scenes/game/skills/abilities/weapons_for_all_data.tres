@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3 uid="uid://bv0w3lysmrb3k"]
+
+[ext_resource type="Script" uid="uid://bwx2ymep8b4hc" path="res://resources/ability_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://cmi4gxvti61c6" path="res://assets/Buff Icons/weaponsforall.png" id="2_4dqms"]
+[ext_resource type="Script" uid="uid://pci14q7cugqo" path="res://resources/skill_attribute.gd" id="2_attr"]
+[ext_resource type="PackedScene" uid="uid://7bnny05v8evt" path="res://scenes/game/skills/abilities/weapons_for_all.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Attr_1"]
+script = ExtResource("2_attr")
+id = &"duration"
+label = "duration"
+suffix = "s"
+values = Array[float]([5.0, 7.0, 9.0])
+
+[sub_resource type="Resource" id="Attr_2"]
+script = ExtResource("2_attr")
+id = &"movement_reduction"
+label = "movement reduction"
+suffix = "%"
+values = Array[float]([20.0, 20.0, 20.0])
+
+[resource]
+script = ExtResource("1_data")
+cooldowns = Array[float]([25.0, 40.0, 60.0])
+display_name = "Weapons For All"
+icon = ExtResource("2_4dqms")
+description = "Summon an extra weapon for a while, but move slower"
+max_level = 3
+attributes = Array[ExtResource("2_attr")]([SubResource("Attr_1"), SubResource("Attr_2")])
+scene = ExtResource("3_scene")

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bkpujstd5bwcy"]
+
+[ext_resource type="Script" uid="uid://pe3ubicg1at7" path="res://scripts/enemy.gd" id="1_8s4no"]
+[ext_resource type="Script" uid="uid://cqjb0xp6ec0tm" path="res://scripts/move_target.gd" id="2_g21d5"]
+[ext_resource type="Script" uid="uid://bogdy6utddw12" path="res://scripts/point_target.gd" id="3_g21d5"]
+[ext_resource type="Script" uid="uid://cpwlsl453nbpt" path="res://scripts/path_target.gd" id="3_t6uis"]
+[ext_resource type="Texture2D" uid="uid://cw8de70xehtfq" path="res://assets/characters/reimu/bomb_bullet.png" id="6_vvheb"]
+
+[sub_resource type="Resource" id="Resource_t6uis"]
+script = ExtResource("3_g21d5")
+point = Vector2(200, 200)
+delay_next = 0.0
+metadata/_custom_type_script = "uid://bogdy6utddw12"
+
+[sub_resource type="Curve2D" id="Curve2D_vvheb"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 200, 200, 0, 0, 0, 0, 568, 200, 0, 0, 0, 0, 568, 400, 0, 0, 0, 0, 200, 400)
+}
+point_count = 4
+
+[sub_resource type="Resource" id="Resource_ode7d"]
+script = ExtResource("3_t6uis")
+curve = SubResource("Curve2D_vvheb")
+time_mode = 0
+loop_mode = 2
+delay_next = 0.0
+travel_time = 0.5
+metadata/_custom_type_script = "uid://cpwlsl453nbpt"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5alvq"]
+load_path = "res://.godot/imported/eraser.png-1878c54833bbb936a5b772e837857106.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_38l65"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vog2t"]
+radius = 25.0
+
+[sub_resource type="BulletSpeedData2D" id="BulletSpeedData2D_2dk2k"]
+speed = 300.0
+max_speed = 500.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uri6s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_vvheb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BulletVolleyData2D" id="BulletVolleyData2D_qe6v8"]
+sprite_frames = SubResource("SpriteFrames_uri6s")
+texture_size = Vector2(80, 80)
+max_life_time = 30.0
+shared_bullet_speed_data = SubResource("BulletSpeedData2D_2dk2k")
+collision_shape = SubResource("CircleShape2D_vog2t")
+
+[node name="BaseEnemy" type="Area2D" unique_id=144652750 node_paths=PackedStringArray("spawners")]
+script = ExtResource("1_8s4no")
+path_points = Array[ExtResource("2_g21d5")]([SubResource("Resource_t6uis"), SubResource("Resource_ode7d")])
+shoot_path = 1
+spawners = [NodePath("BulletSpawner2D")]
+health = 150
+power_drop_range = Vector2i(2, 2)
+point_drop_range = Vector2i(1, 4)
+metadata/_custom_type_script = "uid://pe3ubicg1at7"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122952807]
+texture = SubResource("CompressedTexture2D_5alvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419419827]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_38l65")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1015449001]
+scale = Vector2(2, 2)
+
+[node name="BulletSpawner2D" type="BulletSpawner2D" parent="." unique_id=213860709]
+spawn_data = SubResource("BulletVolleyData2D_qe6v8")
+pattern_source = 5
+helper_bullets_amount = 8
+pattern_scale = 0.6
+helper_spiral_start_radius = 30.0
+helper_spiral_angle_step = 0.7
+helper_flower_radius = 50.0
+helper_circle_radius = 30.0
+helper_rectangle_size = Vector2(200, 100)
+spin_enabled = true
+homing_node_group = &"player"
+homing_smoothing = 0.0
+homing_duration_sec = 0.1
