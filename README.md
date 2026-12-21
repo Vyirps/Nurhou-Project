@@ -1,4 +1,4 @@
-# Touhou NUR Fanmade
+# Nurhou Project
 
 A fanmade **Touhou-inspired 2D bullet hell game** made in **Godot 4**, featuring sprites based on my friend group called **NUR**.
 
@@ -6,12 +6,28 @@ A fanmade **Touhou-inspired 2D bullet hell game** made in **Godot 4**, featuring
 
 ## Game Idea
 
-**Touhou NUR Fanmade** is a 2D bullet hell game inspired by the Touhou Project series. Instead of using the original Touhou characters, the game uses members of my friend group, **NUR**, as the game's sprites and characters.
+**Touhou NUR Fanmade** is a 2D bullet hell game inspired by the Touhou Project series. Instead of using the original Touhou characters, the game uses members of my friend group, **NUR**, as the game's sprites and characters. To put its own twist on classic danmaku gameplay, the game also features a **roguelite-style skill system** where players draft and upgrade active **Abilities** and **Passives** between waves, letting them tailor each run around offensive firepower, evasive maneuvering, or defensive survival.
 
 ### Genre
 
 * 2D Bullet Hell
 * Fanmade / Indie
+
+### Skills (Abilities & Passives)
+
+Players can build their loadout during a run with up to **3 Abilities** and **1 Passive** (with **3 rerolls** available on the skill selection screen), categorized into **Attack**, **Dodge**, and **Defense** roles:
+
+#### Abilities
+* **Kill Aura** *(Attack)* — Your shots home in on enemies for a while
+* **Weapons For All** *(Attack)* — Summon an extra weapon for a while, but move slower
+* **Ghostly Precision** *(Dodge)* — Shrink your hitbox for a while
+* **Phantom Dash** *(Dodge)* — Dash a short distance in any movement direction
+* **Mini Bomb** *(Defense)* — Pulses that clear nearby bullets
+
+#### Passives
+* **Critical Petal** *(Attack)* — Bullets can crit for bonus damage, but you move slower
+* **Dodge Hacks** *(Dodge)* — A chance to dodge a hit and clear nearby bullets
+* **Bullet Vest** *(Defense)* — Absorbs a few hits per life; big bullets tear through it, and you move slower
 
 ## Development
 
